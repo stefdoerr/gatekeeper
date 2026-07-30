@@ -6,7 +6,9 @@ typically one of:
 1. **Rename the template** to a fresh plugin name for the user.
 2. **Implement DSP** (replace `MyPluginPlugin.cpp`'s passthrough with
    real audio processing the user describes).
-3. **Add parameters / a modgui layout** that exposes the DSP knobs.
+3. **Add parameters / a modgui layout** that exposes the DSP knobs. Once
+   there are more than a handful, section them with port groups ("Port
+   groups" below) so the generic host views stay readable.
 4. **Cross-build and deploy** to a MOD Dwarf the user has connected.
 5. **Release** a prebuilt bundle via `make release version=...`.
 
@@ -445,6 +447,100 @@ the previous value). For a **trigger** footswitch act ONLY on the rising edge �
 auto-off falling edge must not undo the action. For a **momentary** footswitch act on
 both edges (press = engage, release = release), or measure how long it stays 1 to
 tell a tap from a hold.
+
+---
+
+## Port groups — banding the knobs in MOD's settings view
+
+Declaring **LV2 port groups** (`pg:group` on each control port) sections the
+parameters in the *generic* host views: MOD's plugin-settings ("cogwheel") view
+paints one coloured band per group, and VST3 / CLAP hosts fold the same groups
+into parameter folders. It costs ~30 lines and touches no DSP. This is separate
+from the modgui — the pedal face is hand-laid-out HTML and ignores groups
+entirely.
+
+**Know what you're buying, though:** the coloured bands are rendered by the
+`sejerpz/mod-ui` fork (the Alabs custom Dwarf images). Stock mod-ui and
+mod-desktop 0.0.12 parse the groups and ignore them — same bundle, no bands, no
+error. The colours aren't yours to pick either: the fork assigns
+`--group-N-color` from `html/css/pedals.css` by group index % 32. So treat this
+as a nice-to-have on MOD and a real win on desktop hosts, not a design surface.
+
+### Declaring them from DPF
+
+```cpp
+enum GroupId { kGroupInput = 0, kGroupTone, kGroupOutput };
+
+void initPortGroup(uint32_t groupId, PortGroup& portGroup) override
+{
+    // The gN_ prefixes are load-bearing — see the ordering rule below.
+    switch (groupId)
+    {
+    case kGroupInput:  portGroup.name = "Input";  portGroup.symbol = "g1_input";  break;
+    case kGroupTone:   portGroup.name = "Tone";   portGroup.symbol = "g2_tone";   break;
+    case kGroupOutput: portGroup.name = "Output"; portGroup.symbol = "g3_output"; break;
+    default:           Plugin::initPortGroup(groupId, portGroup);                 break;
+    }
+}
+
+static uint32_t groupOf(uint32_t index)
+{
+    switch (index)
+    {
+    case kParamGate: case kParamSens:  return kGroupInput;
+    case kParamTilt: case kParamDrive: return kGroupTone;
+    case kParamMix:  case kParamLevel: return kGroupOutput;
+    }
+    return kPortGroupNone;
+}
+
+void initParameter(uint32_t index, Parameter& parameter) override
+{
+    // Set BEFORE the switch: the cases below assign parameter.hints wholesale
+    // (`=`, not `|=`) but none of them touch groupId, so this survives.
+    parameter.groupId = groupOf(index);
+    switch (index) { /* ... */ }
+}
+```
+
+Audio ports are a separate mechanism with built-in groups — set
+`port.groupId = kPortGroupMono` / `kPortGroupStereo` in `initAudioPort()`.
+
+### The ordering rule (the whole reason for the `gN_` prefixes)
+
+Group order in the settings view is **alphabetical by group symbol** — not TTL
+order, not declaration order, not port order. `libmod_utils` collects groups into
+a `std::map` keyed by the group URI, and `html/js/host.js` then sorts controls by
+group index, then port index. Plain symbols (`input`, `tone`, `output`) therefore
+lay the bands out `input / output / tone` and quietly undo whatever order you
+chose your port indices for. Prefixing the **symbols** `g1_`, `g2_`, … pins the
+order; only the `name` is user-facing in MOD and VST3.
+
+One trade-off to accept knowingly: DPF puts the group **symbol** (not the name)
+into the CLAP parameter module path, so those prefixes show up as folder names
+in CLAP hosts. MOD is the primary target here, so it's worth it.
+
+### Gotchas
+
+- **A parameter missing from `groupOf()` silently goes ungrouped**
+  (`kPortGroupNone`) — no warning, it just floats outside the bands. Add every
+  new parameter to the switch when you add it to `ParamIndex`.
+- **Never reorder or renumber ports to achieve grouping.** Grouping is pure
+  metadata; port indices are not (see "Removing or renaming a port breaks saved
+  pedalboards"). Group membership is what sections the view — index order only
+  decides the sequence *within* a band.
+- **Group by function, not by widget row.** A stereo-width or pan control that
+  sits in the top selector bar on the pedal face still belongs in `Output`.
+  The bands are read as signal flow, and the generic view has no idea where the
+  knob physically sits.
+- Verify after a build with a per-group tally, which also catches a parameter
+  you forgot to file:
+  ```bash
+  grep -o 'pg:group <[^>]*>' bin/<plugin>.lv2/<plugin>.ttl | sort | uniq -c
+  ```
+  Expect one line per group with its member count, plus `portGroup_dpf_mono` /
+  `portGroup_dpf_stereo` lines for the audio ports — so the total exceeds your
+  control-port count by however many audio ports you grouped.
 
 ## modgui patterns
 
