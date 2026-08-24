@@ -27,6 +27,10 @@
         modgui:panel "1-knob" ;
         modgui:color "metal2" ;
 
+        # Only the ports listed here get a widget on the pedal face. "fade" is
+        # deliberately absent: mod-ui's cogwheel settings dialog renders every
+        # control port from the plugin's own TTL, so leaving it out here is what
+        # makes it a settings-only control.
         modgui:port
             [ lv2:symbol "open" ;   lv2:name "Open" ] ,
             [ lv2:symbol "invert" ; lv2:name "Invert" ]

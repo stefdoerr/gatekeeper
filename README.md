@@ -21,6 +21,11 @@ Both switches latch (press on, press off), and every flip fades over 5 ms so not
 ever clicks. Open, the output is exactly the input — no tone shaping, no level change,
 no latency.
 
+The fade time itself is adjustable — **0.1 ms to 1 s**, log scale — through a `fade`
+port that has no widget on the pedal face: it lives in the host's generic view (MOD's
+cogwheel settings, or the parameter list in a DAW), since it's a setup choice rather
+than something to hunt for with a foot. Wind it up and the gate becomes a swell.
+
 **[Install](#install) · [Manual (PDF)](docs/manual/gatekeeper-manual.pdf) · [Releases](../../releases/latest) · [Building & contributing](DEVELOPERS.md)**
 
 ## Install

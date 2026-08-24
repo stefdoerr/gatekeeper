@@ -5,7 +5,10 @@
  * With invert off — the default — the gate is shut and pressing the switch
  * passes the input through at unity. With invert on, the gate is open at rest
  * and pressing the switch mutes: a kill switch. The only DSP is a short fade
- * on the gain so neither transition clicks.
+ * on the gain so neither transition clicks — 5 ms by default, adjustable via a
+ * third port that deliberately has no widget on the pedal face (it is a setup
+ * detail, not something to hunt for with a foot mid-song), so it appears only
+ * in the host's generic view: MOD's cogwheel settings dialog.
  */
 
 #include "DistrhoPlugin.hpp"
@@ -14,10 +17,14 @@
 
 START_NAMESPACE_DISTRHO
 
-// Gate fade time. 5 ms is long enough to kill the click of a hard cut and
-// short enough to still feel instant under the foot. Linear ramp, so this is
-// the real settling time (a one-pole with the same constant takes ~3x longer).
-static constexpr float kFadeSeconds = 0.005f;
+// Gate fade time, in milliseconds. The 5 ms default is long enough to kill the
+// click of a hard cut and short enough to still feel instant under the foot.
+// Linear ramp, so these are real settling times (a one-pole with the same
+// constant takes ~3x longer). The floor is a few samples rather than zero, and
+// the ceiling is long enough for the gate to work as a slow swell.
+static constexpr float kFadeMinMs = 0.1f;
+static constexpr float kFadeMaxMs = 1000.0f;
+static constexpr float kFadeDefMs = 5.0f;
 
 class GatekeeperPlugin : public Plugin
 {
@@ -25,13 +32,13 @@ public:
     enum ParamIndex {
         kParamOpen = 0,
         kParamInvert,
+        kParamFade,
         kNumParams
     };
 
     GatekeeperPlugin()
         : Plugin(kNumParams, 0, 0)
     {
-        setFadeStep(getSampleRate());
     }
 
 protected:
@@ -105,6 +112,20 @@ protected:
             parameter.ranges.max = 1.0f;
             parameter.ranges.def = 0.0f;
             break;
+        case kParamFade:
+            // How long the gate takes to open or close. Not listed in
+            // modgui.ttl's modgui:port, so it gets no widget on the pedal face
+            // and shows up only in the generic host view (MOD's cogwheel
+            // settings, a VST3/CLAP parameter list). Logarithmic: the musically
+            // interesting end is the first few milliseconds.
+            parameter.hints      = kParameterIsAutomatable | kParameterIsLogarithmic;
+            parameter.name       = "Fade";
+            parameter.symbol     = "fade";
+            parameter.unit       = "ms";
+            parameter.ranges.min = kFadeMinMs;
+            parameter.ranges.max = kFadeMaxMs;
+            parameter.ranges.def = kFadeDefMs;
+            break;
         }
     }
 
@@ -116,6 +137,7 @@ protected:
         {
         case kParamOpen:   return fOpen;
         case kParamInvert: return fInvert;
+        case kParamFade:   return fFadeMs;
         }
         return 0.0f;
     }
@@ -130,6 +152,11 @@ protected:
         case kParamInvert:
             fInvert = value > 0.5f ? 1.0f : 0.0f;
             break;
+        case kParamFade:
+            if (value < kFadeMinMs) value = kFadeMinMs;
+            if (value > kFadeMaxMs) value = kFadeMaxMs;
+            fFadeMs = value;
+            break;
         }
     }
 
@@ -142,11 +169,6 @@ protected:
         fGain = gateTarget();
     }
 
-    void sampleRateChanged(double newSampleRate) override
-    {
-        setFadeStep(newSampleRate);
-    }
-
     // ---------------- DSP ----------------
 
     void run(const float** inputs, float** outputs, uint32_t frames) override
@@ -155,7 +177,9 @@ protected:
         /* */ float* const out = outputs[0];
 
         const float target = gateTarget();
-        const float step   = fFadeStep;
+        // Recomputed per block rather than cached on parameter / sample-rate
+        // changes: one division per block is cheaper than the bookkeeping.
+        const float step   = 1.0f / (fFadeMs * 0.001f * static_cast<float>(getSampleRate()));
         float gain = fGain;
 
         for (uint32_t f = 0; f < frames; ++f)
@@ -183,15 +207,10 @@ private:
         return (fOpen > 0.5f) != (fInvert > 0.5f) ? 1.0f : 0.0f;
     }
 
-    void setFadeStep(double sampleRate)
-    {
-        fFadeStep = 1.0f / (kFadeSeconds * static_cast<float>(sampleRate));
-    }
-
-    float fOpen     = 0.0f;   // switch position from the host (0 or 1)
-    float fInvert   = 0.0f;   // what the switch means (0 or 1)
-    float fGain     = 0.0f;   // ramped gain actually applied
-    float fFadeStep = 0.0f;   // gain change per sample during a fade
+    float fOpen   = 0.0f;          // switch position from the host (0 or 1)
+    float fInvert = 0.0f;          // what the switch means (0 or 1)
+    float fGain   = 0.0f;          // ramped gain actually applied
+    float fFadeMs = kFadeDefMs;    // fade time in ms
 
     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(GatekeeperPlugin)
 };

@@ -377,6 +377,21 @@ a { color: var(--acc-d); text-decoration: none; }
         second — far too fast to hear as a fade, just slow enough that you never hear
         the pop a hard cut would make.
     </div>
+
+    <h3>Hidden setting: Fade</h3>
+    <p>
+        There is one more control, kept off the pedal face because you set it once and
+        forget it. Open the plugin's <b>settings</b> (the cogwheel on the pedal, or the
+        parameter list if you are in a DAW) and you'll find <b>Fade</b>: how long the
+        gate takes to open or close, from 0.1&nbsp;ms up to a full second.
+    </p>
+    <ul>
+        <li><b>5&nbsp;ms (default):</b> instant to the ear, and silent about it</li>
+        <li><b>Under 1&nbsp;ms:</b> a harder, more percussive cut — you may start to
+            hear a faint click on loud low notes</li>
+        <li><b>100&nbsp;ms and up:</b> no longer a gate but a swell — the sound eases
+            in and out like a volume pedal worked by hand</li>
+    </ul>
 </section>
 
 <!-- ============================================= page 4: installing + Q&A -->
@@ -444,7 +459,8 @@ a { color: var(--acc-d); text-decoration: none; }
         <tr><th>Platforms</th><td>MOD Desktop (Linux x86_64), MOD Dwarf (aarch64)</td></tr>
         <tr><th>Controls</th><td>Open: closed / open (latching), default closed<br>
             Invert: swaps the two positions, default off</td></tr>
-        <tr><th>Gate fade</th><td>5&nbsp;ms, both directions</td></tr>
+        <tr><th>Gate fade</th><td>0.1&nbsp;ms &hellip; 1&nbsp;s, default 5&nbsp;ms,
+            both directions (settings only)</td></tr>
         <tr><th>Latency</th><td>None</td></tr>
     </table>
 
