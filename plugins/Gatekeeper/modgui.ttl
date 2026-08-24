@@ -1,0 +1,34 @@
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://gatekeeper.local/plugins/gatekeeper>
+    modgui:gui [
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate       <modgui/icon-gatekeeper.html> ;
+        modgui:stylesheet         <modgui/stylesheet-gatekeeper.css> ;
+        modgui:javascript         <modgui/script-gatekeeper.js> ;
+        # Beginner PDF manual — mod-ui shows a "documentation" button in the
+        # plugin info dialog when this is declared. The Makefile's modgui
+        # target copies docs/manual/<plugin>-manual.pdf into the bundle under
+        # this FIXED name, so renaming the plugin can't break the reference.
+        modgui:documentation      <modgui/manual.pdf> ;
+        # Screenshot + thumbnail are REQUIRED, not optional: MOD Desktop's
+        # plugin scanner segfaults at startup when a modgui omits them.
+        # Regenerate with modgui/render_screenshot.py after UI changes.
+        modgui:screenshot         <modgui/screenshot-gatekeeper.png> ;
+        modgui:thumbnail          <modgui/thumbnail-gatekeeper.png> ;
+
+        modgui:brand "Stefan" ;
+        modgui:label "Gatekeeper" ;
+        # Cosmetic only: the frame is our own CSS, so these just feed the
+        # {{color}} token in the icon template.
+        modgui:model "boxy" ;
+        modgui:panel "1-knob" ;
+        modgui:color "metal2" ;
+
+        modgui:port [
+            lv2:symbol "open" ;
+            lv2:name "Open"
+        ]
+    ] .

@@ -1,0 +1,67 @@
+/*
+ * Gatekeeper pedal — a deliberately tiny custom frame (one switch, nothing
+ * else). 160 px tall on purpose: MOD-UI positions the audio jacks against
+ * standard pedal geometry, so shrinking the height would drift the cable
+ * ends away from the plugs. Narrow is free, short is not.
+ *
+ * Custom frame = MOD-UI paints no background and injects no widget graphics,
+ * so everything visible here is ours. (No knobs, so no film-strip sprite is
+ * needed — see "Custom pedal frames MUST ship their own knob sprite" in
+ * INSTRUCTIONS.md, which only applies to rotary controls.)
+ */
+
+.gatekeeper-pedal {
+    position: absolute;
+    width: 140px;
+    height: 160px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #26262b 0%, #333338 48%, #1a1a1e 100%);
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+        inset 0 0 24px rgba(0, 0, 0, 0.55),
+        0 4px 10px rgba(0, 0, 0, 0.55);
+    color: #e6e6ea;
+    font-family: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Drag handle covers the pedal; controls sit above it (MOD's own overlay is
+   z-index 20, hence 25 on anything clickable). */
+.gatekeeper-pedal .mod-drag-handle { position: absolute; inset: 0; z-index: 0; cursor: move; }
+
+.gatekeeper-pedal .mod-plugin-brand { position: absolute; top: 10px; left: 0; right: 0; text-align: center; z-index: 10; }
+.gatekeeper-pedal .mod-plugin-brand h1 {
+    margin: 0; font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: rgba(230, 230, 234, 0.55); font-weight: 600;
+}
+.gatekeeper-pedal .mod-plugin-name { position: absolute; top: 24px; left: 0; right: 0; text-align: center; z-index: 10; }
+.gatekeeper-pedal .mod-plugin-name h1 {
+    margin: 0; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+    color: #f2f2f6; font-weight: 700; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* The one control. */
+.gatekeeper-gate {
+    position: absolute; top: 58px; left: 0; right: 0; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+}
+.gatekeeper-switch {
+    width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    background: radial-gradient(circle at 50% 35%, #4a4a52, #1d1d22 70%);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.5);
+    transition: background 90ms linear, box-shadow 90ms linear, border-color 90ms linear;
+}
+/* MOD-UI's switch widget toggles these two classes for us. */
+.gatekeeper-switch.on {
+    border-color: rgba(120, 235, 160, 0.75);
+    background: radial-gradient(circle at 50% 35%, #8bffbc, #1fa15e 70%);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 14px rgba(60, 230, 140, 0.65);
+}
+.gatekeeper-switch-title {
+    font-size: 9px; letter-spacing: 0.2em; color: rgba(230, 230, 234, 0.7);
+}
+
+/* Bypass light + footswitch — MOD draws these, we only place them. */
+.gatekeeper-pedal .mod-light      { position: absolute; top: 8px; right: 10px; z-index: 10; }
+.gatekeeper-pedal .mod-footswitch { position: absolute; bottom: 4px; left: 50%; margin-left: -12px; z-index: 10; }

@@ -4,7 +4,7 @@ You are working in a **MOD plugin template repository**. Your job is
 typically one of:
 
 1. **Rename the template** to a fresh plugin name for the user.
-2. **Implement DSP** (replace `MyPluginPlugin.cpp`'s passthrough with
+2. **Implement DSP** (replace `GatekeeperPlugin.cpp`'s passthrough with
    real audio processing the user describes).
 3. **Add parameters / a modgui layout** that exposes the DSP knobs. Once
    there are more than a handful, section them with port groups ("Port
@@ -25,7 +25,7 @@ wrong-looking build with no error message if you trip them.
 `dpf/Makefile.base.mk` (around line 347) assigns `BUILD_CXX_FLAGS = …`
 unconditionally, then appends `$(CXXFLAGS)` at the end. **User-defined
 `-D…` macros must go through `CXXFLAGS`, not `BUILD_CXX_FLAGS`.** The
-template's inner Makefile already does this for `MYPLUGIN_BETA=1`. If
+template's inner Makefile already does this for `GATEKEEPER_BETA=1`. If
 you add another conditional compile flag, follow the same pattern.
 
 ### `lv2_ttl_generator` only works on the host architecture
@@ -57,9 +57,9 @@ the TTL stays stale and the new ports won't show. Always re-run the
 top-level `make` after parameter changes.
 
 ### Renaming a parameter requires three places to update
-1. Inner `MyPluginPlugin.cpp` — the `Parameter.symbol` in `initParameter()`
+1. Inner `GatekeeperPlugin.cpp` — the `Parameter.symbol` in `initParameter()`
 2. `modgui.ttl` — the `lv2:symbol` for that port
-3. `modgui/icon-myplugin.html` — `mod-port-symbol="..."` on the bound
+3. `modgui/icon-gatekeeper.html` — `mod-port-symbol="..."` on the bound
    widget
 
 If any one is out of sync, MOD-UI will log "No such symbol: ..." and
@@ -257,7 +257,7 @@ CI is only the release conveyor for the portable / cross-platform binaries.
 
 When the user describes an effect, these patterns are commonly needed.
 **None of them are pre-installed** in this template's
-`MyPluginPlugin.cpp` — it's a clean passthrough+gain. Add what you need.
+`GatekeeperPlugin.cpp` — it's a clean passthrough+gain. Add what you need.
 
 ### Precompute everything you can at load time — NEVER on the audio thread
 `run()` must do as little as possible. **Anything whose result does not depend
@@ -600,7 +600,7 @@ film-strip, 65 square 128 px frames). Wire it up with an explicit box
 size and `background-size` whose height equals the box height (frames are
 square, so MOD-UI counts them correctly):
 ```css
-.myplugin-pedal .mod-knob-image {
+.gatekeeper-pedal .mod-knob-image {
     width: 64px;
     height: 64px;
     margin: 0 auto;
@@ -657,14 +657,14 @@ A clean exit means every installed plugin's modgui is well-formed.
 ## Customising the modgui look
 
 The template ships with MOD-UI's default skin for the frame, brand
-text, bypass light, footswitch, and knob — `stylesheet-myplugin.css`
+text, bypass light, footswitch, and knob — `stylesheet-gatekeeper.css`
 only POSITIONS those elements; MOD-UI provides their visuals based on
 the `modgui:model` / `modgui:panel` / `modgui:color` / `modgui:knob`
 strings in `modgui.ttl`. To go custom, override the relevant rule.
 
 **Custom pedal frame:**
 ```css
-.myplugin-pedal {
+.gatekeeper-pedal {
     border-radius: 14px;
     background:
         radial-gradient(ellipse at 20% 0%, rgba(255, 200, 120, 0.18), transparent 60%),
@@ -680,14 +680,14 @@ strings in `modgui.ttl`. To go custom, override the relevant rule.
 
 **Custom brand / label text:**
 ```css
-.myplugin-pedal .mod-plugin-brand h1 {
+.gatekeeper-pedal .mod-plugin-brand h1 {
     margin: 0;
     font-size: 11px;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: rgba(245, 217, 154, 0.7);
 }
-.myplugin-pedal .mod-plugin-name h1 {
+.gatekeeper-pedal .mod-plugin-name h1 {
     margin: 0;
     font-size: 20px;
     letter-spacing: 0.18em;
@@ -706,7 +706,7 @@ strings in `modgui.ttl`. To go custom, override the relevant rule.
    (height == box height). A custom pedal frame REQUIRES this or the knobs
    break — see "Custom pedal frames MUST ship their own knob sprite" above:
    ```css
-   .myplugin-pedal .mod-knob-image {
+   .gatekeeper-pedal .mod-knob-image {
        width: 64px; height: 64px; margin: 0 auto;
        background-image: url(/resources/knobs/<name>.png{{{ns}}});
        background-repeat: no-repeat;
@@ -718,20 +718,20 @@ appends; keep it in every resource URL.
 
 **Custom bypass light + footswitch** (drawn entirely in CSS):
 ```css
-.myplugin-pedal .mod-light {
+.gatekeeper-pedal .mod-light {
     width: 14px; height: 14px;
     border-radius: 50%;
     background: #401a09;
     border: 1px solid rgba(0, 0, 0, 0.7);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
 }
-.myplugin-pedal .mod-light.on {
+.gatekeeper-pedal .mod-light.on {
     background: radial-gradient(circle at 30% 30%, #ffd55a, #d27a14 70%, #6e3a04);
     box-shadow:
         inset 0 1px 2px rgba(0, 0, 0, 0.3),
         0 0 8px rgba(255, 180, 60, 0.7);
 }
-.myplugin-pedal .mod-footswitch {
+.gatekeeper-pedal .mod-footswitch {
     width: 24px; height: 24px;
     border-radius: 50%;
     background: linear-gradient(180deg, #4a2a18 0%, #281407 100%);
@@ -807,7 +807,7 @@ and `dpf/distrho/src/DistrhoPlugin.cpp`.
 ## User manual (PDF)
 
 Every plugin ships a beginner-facing PDF manual as a GitHub release asset.
-`docs/manual/myplugin-manual.html` is a working, annotated demo — read its
+`docs/manual/gatekeeper-manual.html` is a working, annotated demo — read its
 HTML comments before writing one; they carry the conventions inline.
 
 ### How it's built and released
@@ -864,7 +864,7 @@ HTML comments before writing one; they carry the conventions inline.
 1. **Read INSTRUCTIONS.md** (this file) and **`Makefile`** before touching
    the build system or modgui. The patterns and gotchas above will
    save you reverse-engineering them.
-2. **For DSP work:** edit `plugins/MyPlugin/MyPluginPlugin.cpp`. Add
+2. **For DSP work:** edit `plugins/Gatekeeper/GatekeeperPlugin.cpp`. Add
    parameters via the `ParamIndex` enum and `initParameter()`. Echo
    them in `getParameterValue()` / `setParameterValue()`. Update
    `modgui.ttl` and the icon HTML with the new port symbols.

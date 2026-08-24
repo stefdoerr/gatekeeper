@@ -1,0 +1,45 @@
+<!--
+  Gatekeeper — MOD pedalboard icon. One control: a latching switch bound to
+  the boolean "open" port.
+
+  The switch is MOD-UI's own `switch` widget (mod-widget="switch"): it flips
+  the port between min and max on click, toggles the `on` / `off` classes for
+  us, and stays in sync with preset recall and hardware addressing. No custom
+  JS needed — the stylesheet just draws the two states.
+-->
+<div class="mod-pedal gatekeeper-pedal mod-pedal-gatekeeper mod-{{color}} {{color}}">
+
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+
+    <div class="mod-plugin-brand"><h1>{{brand}}</h1></div>
+    <div class="mod-plugin-name"><h1>{{label}}</h1></div>
+
+    <!-- Bypass light + footswitch (required by MOD pedalboard) -->
+    <div class="mod-light on" mod-role="bypass-light"></div>
+    <div class="mod-footswitch" mod-role="bypass"></div>
+
+    <div class="gatekeeper-gate">
+        <div class="gatekeeper-switch off" mod-widget="switch"
+             mod-role="input-control-port" mod-port-symbol="open"></div>
+        <span class="gatekeeper-switch-title">OPEN</span>
+    </div>
+
+    <!-- Audio I/O — required structure for pedalboard connections. -->
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}"
+             mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}"
+             mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+
+</div>

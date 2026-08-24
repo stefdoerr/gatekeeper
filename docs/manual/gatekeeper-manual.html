@@ -2,26 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>My Plugin User Manual</title>
-<!-- =========================================================================
-  DEMO USER MANUAL — this file is a working, annotated example of the manual
-  every plugin built from this template should ship. Read the comments; they
-  explain the conventions. See also "User manual (PDF)" in INSTRUCTIONS.md.
-
-  The rules:
-    - This ONE self-contained HTML file is the source of truth. Inline CSS
-      only — no external stylesheets, fonts, or JS.
-    - `make manual` renders it to <plugin>-manual.pdf with headless Chrome
-      (A4). Edit the HTML, regenerate, commit BOTH files. Never edit the PDF.
-    - `make release` attaches the PDF to the GitHub release automatically.
-    - Audience: a musician on MOD Desktop or a MOD Dwarf. No code, no DSP
-      math, no build instructions. Describe controls BY EAR.
-    - Content outline that works (scale to your plugin's complexity):
-      cover → what it does → quick start → the controls → recipes → tips →
-      installing → Q&A → specifications. This minimal gain plugin skips
-      recipes/tips; a real pedal should have both (see the boreas manual for
-      a full-size example).
-========================================================================== -->
+<title>Gatekeeper User Manual</title>
 <style>
 /* ==========================================================================
    Print source. Rendered to PDF with headless Chrome via `make manual` (A4).
@@ -295,166 +276,156 @@ a { color: var(--acc-d); text-decoration: none; }
 </head>
 <body>
 
-<!-- ======================================================= page 1: cover
-  A real manual puts the modgui screenshot here, referenced by RELATIVE path
-  into the plugin source tree, e.g.:
-
-    <img src="../../plugins/MyPlugin/modgui/screenshot-myplugin.png"
-         alt="The My Plugin pedal">
-
-  That path only resolves when rendering from inside the repo — which is fine,
-  because the PDF is the shipped artifact, not the HTML. The template has no
-  screenshot yet, so this demo shows a placeholder box instead. Swap it for
-  the <img> as soon as your fork has one (modgui screenshots are REQUIRED for
-  MOD anyway — see INSTRUCTIONS.md).
--->
+<!-- ======================================================= page 1: cover -->
 <div class="cover">
-    <div class="brand">myplugin</div>
-    <h1>MY PLUGIN</h1>
-    <div class="tagline">One knob. Exactly as loud as you want.</div>
-    <div class="shot-placeholder">pedal screenshot goes here</div>
-    <div class="subtitle">Gain utility for MOD Desktop and MOD Dwarf</div>
-    <div class="edition">User Manual &middot; July 2026 edition</div>
+    <div class="brand">Stefan</div>
+    <h1>GATEKEEPER</h1>
+    <div class="tagline">Silence, until you say otherwise.</div>
+    <img src="../../plugins/Gatekeeper/modgui/screenshot-gatekeeper.png"
+         alt="The Gatekeeper pedal">
+    <div class="subtitle">Hand-driven gate for MOD Desktop and MOD Dwarf</div>
+    <div class="edition">User Manual &middot; August 2026 edition</div>
 </div>
 
-<!-- ============================================ page 2: intro + quick start
-  "What it does" answers, in the reader's language, the only question that
-  matters: what will I hear? One plain-language sentence may gesture at HOW
-  it works; never more. Then Quick start: numbered steps from "drag it onto
-  the pedalboard" to "you are hearing the effect".
--->
+<!-- ============================================ page 2: intro + quick start -->
 <section>
-    <h2>What My Plugin does</h2>
+    <h2>What Gatekeeper does</h2>
     <p>
-        My Plugin is a <b>volume tool</b>. It takes your mono signal, adjusts its
-        level with a single <b>GAIN</b> knob — from a whisper 24&nbsp;dB quieter to a
-        roar 24&nbsp;dB louder — and sends it to both sides of a stereo output.
+        Gatekeeper is a <b>gate you drive yourself</b>. Closed, it passes nothing —
+        the output is silent, no matter how hard you play. Press <b>OPEN</b> and your
+        signal goes straight through, untouched. Press again and it goes quiet.
     </p>
     <p>
-        Use it to balance one instrument against another, to push a quiet synth up
-        in front of a band, or as a clean boost anywhere in your chain.
+        Nothing is added: no tone shaping, no level change, no compression. Open, it
+        is exactly what came in. Closed, it is nothing at all.
     </p>
     <div class="note">
-        <b>Good to know:</b> My Plugin is completely clean — it changes nothing
-        about your tone, only the level, at any knob setting.
+        <b>Good to know:</b> the switch <i>latches</i>. One press opens, the next one
+        closes — you don't have to keep your foot on it.
     </div>
 
     <h2 style="margin-top:18px">Quick start</h2>
     <ol class="steps">
-        <li><b>Add My Plugin to your pedalboard.</b> In the MOD web interface, find it
-            under the brand <b>myplugin</b> and drag it into your signal chain.</li>
-        <li><b>Play.</b> At the default (noon) the plugin passes your signal through
-            at exactly the level it came in.</li>
-        <li><b>Turn GAIN</b> right to boost, left to cut, until it sits where you
-            want it in the mix.</li>
+        <li><b>Add Gatekeeper to your pedalboard.</b> In the MOD web interface, find
+            it under the brand <b>Stefan</b> and drag it into your signal chain.</li>
+        <li><b>Play.</b> You hear nothing — that is the gate doing its job. Gatekeeper
+            starts closed every time.</li>
+        <li><b>Press OPEN.</b> The button lights green and the signal comes through at
+            full level. Press it again to cut back to silence.</li>
+        <li><b>Put it under your foot.</b> On a Dwarf, assign the <b>Open</b> control to
+            a hardware footswitch — press to open, press again to close.</li>
     </ol>
 
-    <!-- A real pedal manual would continue with <section> Recipes (named knob
-         settings + what to listen for) and Tips (the mistakes every first-time
-         user makes). A one-knob utility has nothing to say there; your plugin
-         probably does. -->
+    <h2 style="margin-top:18px">What it is good for</h2>
+    <ul>
+        <li><b>A silent stage.</b> Park a noisy pickup, a hissy pedal, or a humming amp
+            behind a closed gate and open it only when you play.</li>
+        <li><b>Stutters and slices.</b> Tap the switch in time with the music to chop a
+            held note or a drone into rhythmic blocks.</li>
+        <li><b>A kill switch, in reverse.</b> Leave it closed between songs; open it
+            when you are ready. Nothing leaks out in the meantime.</li>
+        <li><b>Arming a loop or a drone.</b> Feed a synth pad into it and decide by foot
+            exactly when the sound arrives.</li>
+    </ul>
 </section>
 
-<!-- ================================================== page 3: the controls
-  Footswitches first (as a table), then one .knob card per knob. Every control
-  gets a numbered .badge that matches a .pin positioned over the screenshot in
-  a .pedal-map — with a real screenshot it looks like this:
+<!-- ================================================== page 3: the control -->
+<section>
+    <h2>The control</h2>
 
     <div class="pedal-map">
-        <img src="../../plugins/MyPlugin/modgui/screenshot-myplugin.png"
-             alt="My Plugin control layout">
-        <span class="pin" style="left:50%; top:30%;">1</span>
+        <img src="../../plugins/Gatekeeper/modgui/screenshot-gatekeeper.png"
+             alt="Gatekeeper control layout">
+        <span class="pin" style="left:50%; top:46%;">1</span>
     </div>
-
-  Describe each knob BY EAR at min / default / max — what the listener hears,
-  not what the parameter does ("very slow, bowed swells", not "attack 4 s").
--->
-<section>
-    <h2>The controls</h2>
 
     <div class="knob-grid">
         <div class="knob">
-            <h4><span class="badge">1</span> GAIN</h4>
-            <p>How loud the output is compared to the input.</p>
+            <h4><span class="badge">1</span> OPEN</h4>
+            <p>The gate. Dark = shut, green = open.</p>
             <ul>
-                <li><b>Left (&minus;24&nbsp;dB):</b> a distant whisper</li>
-                <li><b>Noon (0&nbsp;dB, default):</b> exactly as loud as what comes in</li>
-                <li><b>Right (+24&nbsp;dB):</b> a big, clean boost</li>
+                <li><b>Dark (default):</b> silence, from the moment the plugin loads</li>
+                <li><b>Green:</b> your signal, exactly as it came in</li>
             </ul>
         </div>
     </div>
 
     <div class="note">
-        <b>Stereo out of a mono pedal?</b> My Plugin sends the same signal to left
-        and right, so it slots cleanly in front of stereo effects like reverb,
-        delay, or chorus.
+        <b>No clicks.</b> Each press fades the gate over about five thousandths of a
+        second — far too fast to hear as a fade, just slow enough that you never hear
+        the pop a hard cut would make.
     </div>
 </section>
 
-<!-- ============================================= page 4: installing + Q&A
-  Installation covers exactly two audiences: MOD Desktop users (unzip into the
-  user-plugin folder) and Dwarf users (copy onto the unit). Point at the
-  GitHub release assets — the PDF they are reading was attached to the same
-  release as the tarballs. Keep the developer route ("build from source") to
-  a one-line pointer at the repo.
--->
+<!-- ============================================= page 4: installing + Q&A -->
 <section>
-    <h2>Installing My Plugin</h2>
+    <h2>Installing Gatekeeper</h2>
     <p>
         Download the build for your platform from the plugin's
         <b>GitHub Releases</b> page — each release ships a MOD&nbsp;Desktop bundle
-        (<code>myplugin-vX.Y.Z-linux-x86_64.tar.gz</code>) and a MOD&nbsp;Dwarf bundle
-        (<code>myplugin-vX.Y.Z-dwarf-aarch64.tar.gz</code>).
+        (<code>gatekeeper-vX.Y.Z-linux-x86_64.tar.gz</code>) and a MOD&nbsp;Dwarf bundle
+        (<code>gatekeeper-vX.Y.Z-dwarf-aarch64.tar.gz</code>).
     </p>
 
     <h3>MOD Desktop (Linux)</h3>
     <ol class="steps">
-        <li>Extract the archive: <code>tar xzf myplugin-vX.Y.Z-linux-x86_64.tar.gz</code></li>
-        <li>Move the extracted <code>myplugin.lv2</code> folder into
+        <li>Extract the archive: <code>tar xzf gatekeeper-vX.Y.Z-linux-x86_64.tar.gz</code></li>
+        <li>Move the extracted <code>gatekeeper.lv2</code> folder into
             <code>~/Documents/MOD Desktop/lv2/</code></li>
-        <li>Restart MOD Desktop. My Plugin appears in the plugin library under
-            the brand <b>myplugin</b>.</li>
+        <li>Restart MOD Desktop. Gatekeeper appears in the plugin library under
+            the brand <b>Stefan</b>.</li>
     </ol>
 
     <h3>MOD Dwarf</h3>
     <ol class="steps">
         <li>Connect the Dwarf over USB and extract the Dwarf archive on your computer.</li>
         <li>Copy the bundle onto the unit:
-            <pre>scp -O -r myplugin.lv2 root@192.168.51.1:/root/.lv2/</pre></li>
+            <pre>scp -O -r gatekeeper.lv2 root@192.168.51.1:/root/.lv2/</pre></li>
         <li>Restart the audio services (or simply reboot the Dwarf):
             <pre>ssh root@192.168.51.1 'systemctl restart jack2 mod-ui'</pre></li>
         <li>Hard-refresh the MOD web interface in your browser
-            (<b>Ctrl-Shift-R</b>) and drag My Plugin onto a pedalboard.</li>
+            (<b>Ctrl-Shift-R</b>) and drag Gatekeeper onto a pedalboard.</li>
     </ol>
 
     <h2 class="pb" style="margin-top:0">Questions &amp; answers</h2>
     <dl class="faq">
         <div class="qa">
-            <dt>I hear nothing after installing.</dt>
-            <dd>Make sure the pedal is connected on the pedalboard — the input jack on
-                its left, both output jacks on its right — and that GAIN is not fully
-                left. On the Dwarf, restart <code>jack2</code> and <code>mod-ui</code>
-                (or reboot) after copying the bundle.</dd>
+            <dt>I hear nothing at all.</dt>
+            <dd>That is the default: Gatekeeper loads closed. Press <b>OPEN</b> — the
+                button should light green. If it is already green, check that the pedal
+                is wired up on the pedalboard, input jack on its left, output on its
+                right.</dd>
         </div>
         <div class="qa">
-            <dt>Does the boost distort?</dt>
-            <dd>My Plugin itself stays clean at any setting, but a big boost can push
-                the <i>next</i> pedal — or the output stage — into clipping. If you hear
-                crackling, back GAIN off or lower the level further down the chain.</dd>
+            <dt>Why does it not stay open when I release the footswitch?</dt>
+            <dd>It should — the switch latches. If your Dwarf switch behaves as
+                momentary instead, check the addressing for the <b>Open</b> control in
+                the plugin's settings and set it back to the default toggle.</dd>
+        </div>
+        <div class="qa">
+            <dt>Does it colour my sound?</dt>
+            <dd>No. Open, the output is bit-for-bit what arrived. There is no filtering,
+                no level change and no latency.</dd>
+        </div>
+        <div class="qa">
+            <dt>Can I have it open by default?</dt>
+            <dd>Save a pedalboard with the gate open — MOD restores control values with
+                the board. Loading it that way plays immediately, with no fade-in.</dd>
         </div>
     </dl>
 
     <h2 style="margin-top:16px">Specifications</h2>
     <table>
-        <tr><th style="width:34%">Format</th><td>LV2 audio plugin, mono in &rarr; stereo out</td></tr>
+        <tr><th style="width:34%">Format</th><td>LV2 audio plugin, mono in &rarr; mono out</td></tr>
         <tr><th>Platforms</th><td>MOD Desktop (Linux x86_64), MOD Dwarf (aarch64)</td></tr>
-        <tr><th>Controls</th><td>Gain: &minus;24&nbsp;dB &hellip; +24&nbsp;dB, default 0&nbsp;dB</td></tr>
+        <tr><th>Controls</th><td>Open: closed / open (latching), default closed</td></tr>
+        <tr><th>Gate fade</th><td>5&nbsp;ms, both directions</td></tr>
         <tr><th>Latency</th><td>None</td></tr>
     </table>
 
     <p class="credits">
-        My Plugin is free software built with the DISTRHO Plugin Framework.
-        Manual edition July 2026 — for the plugin version it shipped with;
+        Gatekeeper is free software built with the DISTRHO Plugin Framework.
+        Manual edition August 2026 — for the plugin version it shipped with;
         see the GitHub release page for the latest.
     </p>
 </section>

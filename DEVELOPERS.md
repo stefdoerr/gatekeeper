@@ -8,13 +8,13 @@ the template to your plugin.
 
 | Command                       | What it does |
 |-------------------------------|--------------|
-| `make`                        | Build `bin/myplugin.{lv2,vst3,clap}` (host toolchain) |
-| `make beta`                   | Build `bin/myplugin-beta.lv2` (side-by-side variant) |
+| `make`                        | Build `bin/gatekeeper.{lv2,vst3,clap}` (host toolchain) |
+| `make beta`                   | Build `bin/gatekeeper-beta.lv2` (side-by-side variant) |
 | `./install.sh`                | Copy to MOD Desktop's user-plugin dir |
 | `BETA=1 ./install.sh`         | Install the beta variant |
 | `make install`                | Copy to `/usr/lib/lv2/` (use `sudo`) |
 | `make dwarf-image`            | One-time: build aarch64 cross-toolchain image (~30-60 min) |
-| `make dwarf-build`            | Cross-compile → `build/dwarf/myplugin.lv2` (~10 s) |
+| `make dwarf-build`            | Cross-compile → `build/dwarf/gatekeeper.lv2` (~10 s) |
 | `make dwarf-deploy`           | scp the bundle to a connected Dwarf + restart services |
 | `make dwarf`                  | Cross-build + deploy in one step |
 | `make test`                   | Build + run the DSP regression tests in `tests/` under ASAN |
@@ -52,8 +52,8 @@ when you fork the template. See
 
 ```
 .
-├── plugins/MyPlugin/             — the DPF plugin (C++ DSP + modgui)
-│   ├── MyPluginPlugin.cpp        — DSP code; replace with your plugin
+├── plugins/Gatekeeper/             — the DPF plugin (C++ DSP + modgui)
+│   ├── GatekeeperPlugin.cpp        — DSP code; replace with your plugin
 │   ├── DistrhoPluginInfo.h       — LV2 identity (stable + beta)
 │   ├── modgui/                   — MOD pedalboard GUI (HTML/CSS/JS/sprite)
 │   ├── modgui.ttl                — MOD GUI declaration

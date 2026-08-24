@@ -34,11 +34,11 @@
 # PLUGIN_URI_BASE — stable LV2 URI prefix (does NOT need to resolve over
 #              HTTP — LV2 URIs are pure identifiers — but pick something
 #              unique so plugins from different vendors never collide).
-PLUGIN          := myplugin
-PLUGIN_DIR      := plugins/MyPlugin
-BRAND           := myplugin
-LABEL           := My Plugin
-PLUGIN_URI_BASE := http://myplugin.local/plugins
+PLUGIN          := gatekeeper
+PLUGIN_DIR      := plugins/Gatekeeper
+BRAND           := Stefan
+LABEL           := Gatekeeper
+PLUGIN_URI_BASE := http://gatekeeper.local/plugins
 # ---------------------------------------------------------------------------
 
 # Set BETA=1 to produce a side-by-side beta build: distinct LV2 URI,
@@ -136,7 +136,6 @@ modgui: ttl
 	@# plugin rename can't break the TTL reference.
 	cp -f $(MANUAL_PDF) $(BUNDLE)/modgui/manual.pdf
 	sed -e 's|$(PLUGIN_URI_BASE)/$(PLUGIN)|$(PLUGIN_URI)|g' \
-	    -e 's|modgui:brand "$(BRAND)"|modgui:brand "$(BUNDLE_NAME)"|' \
 	    -e 's|modgui:label "$(LABEL)"|modgui:label "$(BUNDLE_LABEL)"|' \
 	    $(PLUGIN_DIR)/modgui.ttl > $(BUNDLE)/modgui.ttl
 	@if ! grep -q 'modgui.ttl' $(BUNDLE)/manifest.ttl; then \

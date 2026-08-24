@@ -1,22 +1,22 @@
 #!/usr/bin/make -f
-# DPF inner Makefile for MyPlugin
+# DPF inner Makefile for Gatekeeper
 # -------------------------------
 
-# Set BETA=1 (or MYPLUGIN_BETA=1) on the make command line for the
+# Set BETA=1 (or GATEKEEPER_BETA=1) on the make command line for the
 # side-by-side beta variant: distinct LV2 URI, bundle name, brand and
 # unique id. The top-level Makefile wraps this in `make beta`.
 ifeq ($(BETA),1)
-MYPLUGIN_BETA = 1
+GATEKEEPER_BETA = 1
 endif
-ifeq ($(MYPLUGIN_BETA),1)
-NAME = myplugin-beta
+ifeq ($(GATEKEEPER_BETA),1)
+NAME = gatekeeper-beta
 # DPF's Makefile.base.mk hard-resets BUILD_CXX_FLAGS but APPENDS
 # $(CXXFLAGS) at the end, so user-visible flags must travel through
-# CXXFLAGS to actually reach the compiler. Putting -DMYPLUGIN_BETA=1
+# CXXFLAGS to actually reach the compiler. Putting -DGATEKEEPER_BETA=1
 # in BUILD_CXX_FLAGS silently fails.
-CXXFLAGS += -DMYPLUGIN_BETA=1
+CXXFLAGS += -DGATEKEEPER_BETA=1
 else
-NAME = myplugin
+NAME = gatekeeper
 endif
 
 # Plugin version — the top-level VERSION file is the single source of
@@ -46,7 +46,7 @@ CXXFLAGS += $(EXTRA_CXXFLAGS)
 # FILES_UI when there's a native UI — but we use modgui for the MOD GUI,
 # so DSP-only here).
 FILES_DSP = \
-	MyPluginPlugin.cpp
+	GatekeeperPlugin.cpp
 
 # Pull in DPF's shared build rules
 include ../../dpf/Makefile.plugins.mk

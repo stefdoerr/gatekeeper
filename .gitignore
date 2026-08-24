@@ -15,3 +15,6 @@
 *.dll
 *.swp
 .DS_Store
+
+# Python bytecode (render_screenshot.py)
+__pycache__/

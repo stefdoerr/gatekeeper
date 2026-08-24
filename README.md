@@ -1,75 +1,80 @@
-# MOD Plugin Template
+# Gatekeeper
 
-A starting point for building audio plugins with
-[DPF](https://github.com/DISTRHO/DPF) and shipping them **everywhere from one
-source**: [MOD Desktop](https://mod.audio/desktop/) (Linux x86-64),
-[MOD Dwarf](https://mod.audio/dwarf/) (aarch64 hardware), Raspberry Pi
-(via Patchstorage), and desktop DAWs on Linux / Windows / macOS as **LV2, VST3,
-and CLAP**.
+![Gatekeeper — hand-driven gate pedal](plugins/Gatekeeper/modgui/screenshot-gatekeeper.png)
 
-Includes a working passthrough+gain example, a MOD pedalboard GUI (modgui), a
-self-contained cross-build pipeline for the Dwarf + Patchstorage, and a release
-flow that publishes prebuilt bundles as GitHub release assets — the desktop
-VST3/CLAP binaries for all three OSes are built by GitHub Actions and attached to
-the same release.
+**A gate you drive yourself, for [MOD Desktop](https://mod.audio/desktop/),
+[MOD Dwarf](https://mod.audio/dwarf/), and any VST3 / CLAP / LV2 host.** Closed by
+default: nothing gets through. Press the button — or a footswitch you've assigned to
+it — and the signal passes at unity, untouched. Press again and it's silent. Built with
+the [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF) as a mono-in /
+mono-out plugin in **LV2, VST3, and CLAP** formats.
 
-**[Quick start](#quick-start) · [Renaming](#renaming) · [Build & release reference](DEVELOPERS.md)**
+One control, one latching switch. Each flip fades over 5 ms, so opening and closing
+never clicks; open, the output is exactly the input.
 
-## Quick start
+**[Install](#install) · [Manual (PDF)](docs/manual/gatekeeper-manual.pdf) · [Releases](../../releases/latest) · [Building & contributing](DEVELOPERS.md)**
+
+## Install
+
+Every release ships ready-to-run bundles. Grab the latest for your platform from the
+**[Releases page](../../releases/latest)** and follow the matching steps below.
+
+> Replace `X.Y.Z` below with the version you downloaded. The plugin always appears
+> under brand **Stefan** as **Gatekeeper**.
+
+### MOD Desktop (Linux)
 
 ```bash
-git clone --recurse-submodules https://github.com/YOU/yourplugin.git
-cd yourplugin
-make                              # build bin/myplugin.{lv2,vst3,clap}
-./install.sh                      # install the LV2 into MOD Desktop's plugin dir
+tar xf gatekeeper-vX.Y.Z-linux-x86_64.tar.gz
+cp -r gatekeeper.lv2 ~/"Documents/MOD Desktop/lv2/"
 ```
 
-Restart MOD Desktop and the plugin appears under brand **"myplugin"** as
-**"My Plugin"**. To try it in a desktop DAW, copy the `.vst3` / `.clap` from
-`bin/` into `~/.vst3` / `~/.clap`.
+Restart MOD Desktop and the plugin shows up in the plugin store.
 
-## Renaming
+### MOD Dwarf (hardware)
 
-Change the four variables at the top of the [`Makefile`](Makefile):
-
-```makefile
-PLUGIN          := myplugin
-BRAND           := myplugin
-LABEL           := My Plugin
-PLUGIN_URI_BASE := http://myplugin.local/plugins
+```bash
+tar xf gatekeeper-vX.Y.Z-dwarf-aarch64.tar.gz
+scp -O -r gatekeeper.lv2 root@192.168.51.1:/root/.lv2/
+ssh root@192.168.51.1 'systemctl restart jack2 mod-ui'
 ```
 
-Then rename:
-- `plugins/MyPlugin/` → `plugins/YourPlugin/`
-- `MyPluginPlugin.cpp` → `YourPluginPlugin.cpp` (update `FILES_DSP` in
-  the inner Makefile, the class name, and the `Makefile -C` path)
-- `modgui/icon-myplugin.html`, `stylesheet-myplugin.css`,
-  `script-myplugin.js`, `knobs/myplugin-knob.png`
-- All `myplugin` strings in `modgui.ttl` and `DistrhoPluginInfo.h`
-- All `MYPLUGIN_BETA` / `MyPlugin` / etc. macro references
+The plugin then appears in the Dwarf's plugin store. Assign the **Open** control to a
+hardware footswitch: it latches, so one press opens and the next one closes.
 
-It's mechanical — `grep -ri myplugin` will show every spot. Reading
-[`INSTRUCTIONS.md`](INSTRUCTIONS.md) first will save you time if you delegate the
-rename to an LLM.
+### Desktop DAWs — VST3 / CLAP (Linux · Windows · macOS)
 
-## Building, publishing & layout
+Download the VST3 + CLAP build for your OS from the Releases page and put the plugin
+in your system plugin folder:
 
-The full build-target reference, cross-compiling for the Dwarf, publishing to
-Patchstorage, the project layout, and how local builds and CI split the release all
-live in **[DEVELOPERS.md](DEVELOPERS.md)**. For LLM-assisted work, point your agent at
-[`INSTRUCTIONS.md`](INSTRUCTIONS.md).
+| OS | Get / install |
+|---|---|
+| **Linux** | unpack the VST3 + CLAP archives into `~/.vst3/` and `~/.clap/` |
+| **Windows** | unpack into `%COMMONPROGRAMFILES%\VST3\` and `…\CLAP\` |
+| **macOS** | run the **unsigned** `.pkg` installer (right-click → Open past Gatekeeper) |
+
+Rescan plugins in your DAW afterwards.
+
+## Build from source
+
+```bash
+git clone --recurse-submodules <this repo>
+cd gatekeeper
+make          # bin/gatekeeper.{lv2,vst3,clap}
+make test     # DSP regression tests under AddressSanitizer
+./install.sh  # install the LV2 into MOD Desktop's plugin dir
+```
+
+Cross-compiling for the Dwarf, publishing to Patchstorage, and the release flow live in
+**[DEVELOPERS.md](DEVELOPERS.md)**; the build-system gotchas and modgui patterns are in
+**[INSTRUCTIONS.md](INSTRUCTIONS.md)**.
 
 ## Acknowledgements
 
-- [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF) — the
-  cross-platform LV2/VST/CLAP framework powering the plugin
-- [MOD Audio](https://mod.audio) — for the Dwarf, MOD Desktop,
-  mod-plugin-builder, and the modgui design
+- [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF) — the LV2/VST/CLAP framework.
+- [MOD Audio](https://mod.audio) — the Dwarf, MOD Desktop, mod-plugin-builder, and the modgui design.
+- Built from [mod-plugin-template](https://github.com/stefdoerr/mod-plugin-template).
 
 ## License
 
-This template is released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
-— effectively public domain, no attribution required. Fork it, rename
-it, use it however you want.
-
-DPF is ISC-licensed (see [`dpf/LICENSE`](dpf/LICENSE)).
+Plugin code is ISC-licensed. DPF is ISC-licensed (see [`dpf/LICENSE`](dpf/LICENSE)).
