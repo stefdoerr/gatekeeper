@@ -2,34 +2,34 @@
 
 <p>
   <img src="plugins/Gatekeeper/modgui/screenshot-gatekeeper.png" width="180"
-       alt="Gatekeeper, gate mode — the button opens the gate">
+       alt="Gatekeeper in gate mode: the button opens the gate">
   <img src="plugins/Gatekeeper/modgui/screenshot-gatekeeper-invert.png" width="180"
-       alt="Gatekeeper, kill-switch mode — INVERT engaged, the button mutes">
+       alt="Gatekeeper in kill-switch mode, with INVERT engaged so the button mutes">
 </p>
 
 **A gate you drive yourself, for [MOD Desktop](https://mod.audio/desktop/),
 [MOD Dwarf](https://mod.audio/dwarf/), and any VST3 / CLAP / LV2 host.** Closed by
-default: nothing gets through. Press the button — or a footswitch you've assigned to
-it — and the signal passes at unity, untouched. Press again and it's silent. Built with
-the [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF) as a mono-in /
-mono-out plugin in **LV2, VST3, and CLAP** formats.
+default: nothing gets through. Press the button and the signal passes at unity,
+untouched; press again and it goes silent. A footswitch you've assigned to it does the
+same. Built with the [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF)
+as a mono-in / mono-out plugin in **LV2, VST3, and CLAP** formats.
 
-**INVERT** reverses what the switch means, so the same pedal is either kind of
-footswitch — and the button relabels itself so you always know what a press will do:
+**INVERT** reverses what the switch means, so the same pedal works as either kind of
+footswitch. The button relabels itself, so a glance tells you what a press will do:
 
 | Invert | At rest | While engaged | Button reads | You get |
 |---|---|---|---|---|
-| off (default) | silent | passes | OPEN | a gate — press to let sound out |
-| on | passes | silent | MUTE | a kill switch — press to cut the sound |
+| off (default) | silent | passes | OPEN | a gate: press to let sound out |
+| on | passes | silent | MUTE | a kill switch: press to cut the sound |
 
 Both switches latch (press on, press off), and every flip fades over 5 ms so nothing
-ever clicks. Open, the output is exactly the input — no tone shaping, no level change,
+ever clicks. Open, the output is exactly the input: no tone shaping, no level change,
 no latency.
 
-The fade time itself is adjustable — **0.1 ms to 1 s**, log scale — through a `fade`
-port that has no widget on the pedal face: it lives in the host's generic view (MOD's
-cogwheel settings, or the parameter list in a DAW), since it's a setup choice rather
-than something to hunt for with a foot. Wind it up and the gate becomes a swell.
+The fade time is adjustable from **0.1 ms to 1 s** (log scale) through a `fade` port.
+It has no widget on the pedal face, so it shows up only in the host's generic view:
+MOD's cogwheel settings, or the parameter list in a DAW. You set it once instead of
+hunting for it with a foot mid-song. Wind it up and the gate becomes a swell.
 
 **[Install](#install) · [Manual (PDF)](docs/manual/gatekeeper-manual.pdf) · [Releases](../../releases/latest) · [Building & contributing](DEVELOPERS.md)**
 
@@ -61,7 +61,7 @@ ssh root@192.168.51.1 'systemctl restart jack2 mod-ui'
 The plugin then appears in the Dwarf's plugin store. Assign the **Open** control to a
 hardware footswitch: it latches, so one press opens and the next one closes.
 
-### Desktop DAWs — VST3 / CLAP (Linux · Windows · macOS)
+### Desktop DAWs: VST3 / CLAP (Linux · Windows · macOS)
 
 Download the VST3 + CLAP build for your OS from the Releases page and put the plugin
 in your system plugin folder:
@@ -88,21 +88,22 @@ Cross-compiling for the Dwarf, publishing to Patchstorage, and the release flow 
 **[DEVELOPERS.md](DEVELOPERS.md)**; the build-system gotchas and modgui patterns are in
 **[INSTRUCTIONS.md](INSTRUCTIONS.md)**.
 
-The pedal graphics are generated, not drawn: `plugins/Gatekeeper/modgui/render_screenshot.py`
-renders the real modgui HTML/CSS in headless Chrome at 4x and writes both screenshots
-plus the thumbnail. Re-run it after any change to the pedal face.
+The pedal graphics come out of the modgui itself:
+`plugins/Gatekeeper/modgui/render_screenshot.py` renders the real HTML and CSS in
+headless Chrome at 4x and writes both screenshots plus the thumbnail. Re-run it after
+any change to the pedal face.
 
 ## Manual
 
 A beginner-friendly **PDF manual** covers both modes, the hidden Fade setting, and
-installing on either platform — no developer knowledge needed.
-**[Read the manual](docs/manual/gatekeeper-manual.pdf).** On a MOD device it is the
+installing on either platform, assuming no developer knowledge.
+**[Read the manual](docs/manual/gatekeeper-manual.pdf).** On a MOD device it's the
 *documentation* button in the plugin's info dialog.
 
 ## Acknowledgements
 
-- [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF) — the LV2/VST/CLAP framework.
-- [MOD Audio](https://mod.audio) — the Dwarf, MOD Desktop, mod-plugin-builder, and the modgui design.
+- [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF), the LV2/VST/CLAP framework it's built on.
+- [MOD Audio](https://mod.audio), for the Dwarf, MOD Desktop, mod-plugin-builder, and the modgui design.
 - Built from [mod-plugin-template](https://github.com/stefdoerr/mod-plugin-template).
 
 ## License

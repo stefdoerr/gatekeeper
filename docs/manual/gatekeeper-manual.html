@@ -308,16 +308,16 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
 <section>
     <h2>What Gatekeeper does</h2>
     <p>
-        Gatekeeper is a <b>gate you drive yourself</b>. Closed, it passes nothing —
-        the output is silent, no matter how hard you play. Press <b>OPEN</b> and your
+        Gatekeeper is a <b>gate you drive yourself</b>. Closed, it passes nothing; the
+        output is silent, no matter how hard you play. Press <b>OPEN</b> and your
         signal goes straight through, untouched. Press again and it goes quiet.
     </p>
     <p>
         The small <b>INVERT</b> switch decides which way round that is. Left alone,
-        Gatekeeper is silent until you press — a gate. Turn INVERT on and it is the
-        other way round: sound passes at rest, and pressing cuts it — a kill switch.
-        The big button relabels itself <b>MUTE</b> so you always know what a press
-        will do.
+        Gatekeeper stays silent until you press, working as a gate. Turn INVERT on and
+        it is the other way round: sound passes at rest, and pressing cuts it, which
+        makes it a kill switch. The big button relabels itself <b>MUTE</b> so you
+        always know what a press will do.
     </p>
     <p>
         Nothing is added: no tone shaping, no level change, no compression. Open, it
@@ -331,26 +331,26 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
                      alt="Kill-switch mode"></td>
         </tr>
         <tr>
-            <th>INVERT off — a gate<br><span>silent until you press</span></th>
-            <th>INVERT on — a kill switch<br><span>plays until you press</span></th>
+            <th>INVERT off: a gate<br><span>silent until you press</span></th>
+            <th>INVERT on: a kill switch<br><span>plays until you press</span></th>
         </tr>
     </table>
 
     <div class="note">
         <b>Good to know:</b> the switch <i>latches</i>. One press opens, the next one
-        closes — you don't have to keep your foot on it.
+        closes, so you don't have to keep your foot on it.
     </div>
 
     <h2 style="margin-top:18px">Quick start</h2>
     <ol class="steps">
         <li><b>Add Gatekeeper to your pedalboard.</b> In the MOD web interface, find
             it under the brand <b>Stefan</b> and drag it into your signal chain.</li>
-        <li><b>Play.</b> You hear nothing — that is the gate doing its job. Gatekeeper
+        <li><b>Play.</b> You hear nothing, which is the gate doing its job. Gatekeeper
             starts closed every time.</li>
         <li><b>Press OPEN.</b> The button lights green and the signal comes through at
             full level. Press it again to cut back to silence.</li>
         <li><b>Put it under your foot.</b> On a Dwarf, assign the <b>Open</b> control to
-            a hardware footswitch — press to open, press again to close.</li>
+            a hardware footswitch: press to open, press again to close.</li>
         <li><b>Want the opposite?</b> Press <b>INVERT</b> once. Now sound passes on its
             own and your footswitch cuts it instead.</li>
     </ol>
@@ -362,7 +362,7 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
         <li><b>Stutters and slices.</b> Tap the switch in time with the music to chop a
             held note or a drone into rhythmic blocks.</li>
         <li><b>A kill switch.</b> With INVERT on, you play normally and stab the
-            switch to chop the sound dead — stutters, false endings, machine-gun
+            switch to chop the sound dead, for stutters, false endings and machine-gun
             rhythms.</li>
         <li><b>Arming a loop or a drone.</b> Feed a synth pad into it and decide by foot
             exactly when the sound arrives.</li>
@@ -388,15 +388,15 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
                 <li><b>Dark:</b> silence</li>
                 <li><b>Green:</b> your signal, exactly as it came in</li>
             </ul>
-            <p>Which press does which depends on INVERT — the caption tells you.</p>
+            <p>Which press does which depends on INVERT; the caption tells you.</p>
         </div>
         <div class="knob">
             <h4><span class="badge">2</span> INVERT</h4>
             <p>What the big button means. Amber when engaged.</p>
             <ul>
                 <li><b>Off (default):</b> silent at rest, press to let sound through
-                    — a gate</li>
-                <li><b>On:</b> sound at rest, press to cut it — a kill switch</li>
+                    (a gate)</li>
+                <li><b>On:</b> sound at rest, press to cut it (a kill switch)</li>
             </ul>
             <p>Set it once for the way you play; it is not a performance control.</p>
         </div>
@@ -404,8 +404,8 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
 
     <div class="note">
         <b>No clicks.</b> Each press fades the gate over about five thousandths of a
-        second — far too fast to hear as a fade, just slow enough that you never hear
-        the pop a hard cut would make.
+        second: far too fast to hear as a fade, and just slow enough that you never
+        hear the pop a hard cut would make.
     </div>
 
     <h3>Hidden setting: Fade</h3>
@@ -417,10 +417,10 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
     </p>
     <ul>
         <li><b>5&nbsp;ms (default):</b> instant to the ear, and silent about it</li>
-        <li><b>Under 1&nbsp;ms:</b> a harder, more percussive cut — you may start to
+        <li><b>Under 1&nbsp;ms:</b> a harder, more percussive cut; you may start to
             hear a faint click on loud low notes</li>
-        <li><b>100&nbsp;ms and up:</b> no longer a gate but a swell — the sound eases
-            in and out like a volume pedal worked by hand</li>
+        <li><b>100&nbsp;ms and up:</b> more swell than gate, easing the sound in and
+            out like a volume pedal worked by hand</li>
     </ul>
 </section>
 
@@ -429,7 +429,7 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
     <h2>Installing Gatekeeper</h2>
     <p>
         Download the build for your platform from the plugin's
-        <b>GitHub Releases</b> page — each release ships a MOD&nbsp;Desktop bundle
+        <b>GitHub Releases</b> page. Each release ships a MOD&nbsp;Desktop bundle
         (<code>gatekeeper-vX.Y.Z-linux-x86_64.tar.gz</code>) and a MOD&nbsp;Dwarf bundle
         (<code>gatekeeper-vX.Y.Z-dwarf-aarch64.tar.gz</code>).
     </p>
@@ -458,15 +458,15 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
     <dl class="faq">
         <div class="qa">
             <dt>I hear nothing at all.</dt>
-            <dd>That is the default: Gatekeeper loads closed. Press <b>OPEN</b> — the
+            <dd>That is the default: Gatekeeper loads closed. Press <b>OPEN</b> and the
                 button should light green. If it is already green, check that the pedal
                 is wired up on the pedalboard, input jack on its left, output on its
                 right.</dd>
         </div>
         <div class="qa">
             <dt>Why does it not stay open when I release the footswitch?</dt>
-            <dd>It should — the switch latches. If your Dwarf switch behaves as
-                momentary instead, check the addressing for the <b>Open</b> control in
+            <dd>It should stay open, because the switch latches. If your Dwarf switch
+                behaves as momentary, check the addressing for the <b>Open</b> control in
                 the plugin's settings and set it back to the default toggle.</dd>
         </div>
         <div class="qa">
@@ -476,7 +476,7 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
         </div>
         <div class="qa">
             <dt>Can I have it pass sound by default?</dt>
-            <dd>Yes — that is what <b>INVERT</b> is for. With INVERT on, the plugin
+            <dd>Yes, that is what <b>INVERT</b> is for. With INVERT on, the plugin
                 loads passing audio and the switch cuts it instead. (Saving a
                 pedalboard with the gate open works too: MOD restores control values
                 with the board.)</dd>
@@ -496,7 +496,7 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
 
     <p class="credits">
         Gatekeeper is free software built with the DISTRHO Plugin Framework.
-        Manual edition August 2026 — for the plugin version it shipped with;
+        Manual edition August 2026, describing the plugin version it shipped with;
         see the GitHub release page for the latest.
     </p>
 </section>
