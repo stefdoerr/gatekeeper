@@ -9,8 +9,17 @@ it — and the signal passes at unity, untouched. Press again and it's silent. B
 the [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF) as a mono-in /
 mono-out plugin in **LV2, VST3, and CLAP** formats.
 
-One control, one latching switch. Each flip fades over 5 ms, so opening and closing
-never clicks; open, the output is exactly the input.
+**INVERT** reverses what the switch means, so the same pedal is either kind of
+footswitch:
+
+| Invert | At rest | While engaged | You get |
+|---|---|---|---|
+| off (default) | silent | passes | a gate — press to let sound out |
+| on | passes | silent | a kill switch — press to cut the sound |
+
+Both switches latch (press on, press off), and every flip fades over 5 ms so nothing
+ever clicks. Open, the output is exactly the input — no tone shaping, no level change,
+no latency.
 
 **[Install](#install) · [Manual (PDF)](docs/manual/gatekeeper-manual.pdf) · [Releases](../../releases/latest) · [Building & contributing](DEVELOPERS.md)**
 

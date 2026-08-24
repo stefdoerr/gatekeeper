@@ -296,6 +296,13 @@ a { color: var(--acc-d); text-decoration: none; }
         signal goes straight through, untouched. Press again and it goes quiet.
     </p>
     <p>
+        The small <b>INVERT</b> switch decides which way round that is. Left alone,
+        Gatekeeper is silent until you press — a gate. Turn INVERT on and it is the
+        other way round: sound passes at rest, and pressing cuts it — a kill switch.
+        The big button relabels itself <b>MUTE</b> so you always know what a press
+        will do.
+    </p>
+    <p>
         Nothing is added: no tone shaping, no level change, no compression. Open, it
         is exactly what came in. Closed, it is nothing at all.
     </p>
@@ -314,6 +321,8 @@ a { color: var(--acc-d); text-decoration: none; }
             full level. Press it again to cut back to silence.</li>
         <li><b>Put it under your foot.</b> On a Dwarf, assign the <b>Open</b> control to
             a hardware footswitch — press to open, press again to close.</li>
+        <li><b>Want the opposite?</b> Press <b>INVERT</b> once. Now sound passes on its
+            own and your footswitch cuts it instead.</li>
     </ol>
 
     <h2 style="margin-top:18px">What it is good for</h2>
@@ -322,8 +331,9 @@ a { color: var(--acc-d); text-decoration: none; }
             behind a closed gate and open it only when you play.</li>
         <li><b>Stutters and slices.</b> Tap the switch in time with the music to chop a
             held note or a drone into rhythmic blocks.</li>
-        <li><b>A kill switch, in reverse.</b> Leave it closed between songs; open it
-            when you are ready. Nothing leaks out in the meantime.</li>
+        <li><b>A kill switch.</b> With INVERT on, you play normally and stab the
+            switch to chop the sound dead — stutters, false endings, machine-gun
+            rhythms.</li>
         <li><b>Arming a loop or a drone.</b> Feed a synth pad into it and decide by foot
             exactly when the sound arrives.</li>
     </ul>
@@ -331,22 +341,34 @@ a { color: var(--acc-d); text-decoration: none; }
 
 <!-- ================================================== page 3: the control -->
 <section>
-    <h2>The control</h2>
+    <h2>The controls</h2>
 
     <div class="pedal-map">
         <img src="../../plugins/Gatekeeper/modgui/screenshot-gatekeeper.png"
              alt="Gatekeeper control layout">
-        <span class="pin" style="left:50%; top:46%;">1</span>
+        <span class="pin" style="left:50%; top:42%;">1</span>
+        <span class="pin" style="left:67%; top:80%;">2</span>
     </div>
 
     <div class="knob-grid">
         <div class="knob">
-            <h4><span class="badge">1</span> OPEN</h4>
-            <p>The gate. Dark = shut, green = open.</p>
+            <h4><span class="badge">1</span> OPEN / MUTE</h4>
+            <p>The gate itself. Green means your signal is going through.</p>
             <ul>
-                <li><b>Dark (default):</b> silence, from the moment the plugin loads</li>
+                <li><b>Dark:</b> silence</li>
                 <li><b>Green:</b> your signal, exactly as it came in</li>
             </ul>
+            <p>Which press does which depends on INVERT — the caption tells you.</p>
+        </div>
+        <div class="knob">
+            <h4><span class="badge">2</span> INVERT</h4>
+            <p>What the big button means. Amber when engaged.</p>
+            <ul>
+                <li><b>Off (default):</b> silent at rest, press to let sound through
+                    — a gate</li>
+                <li><b>On:</b> sound at rest, press to cut it — a kill switch</li>
+            </ul>
+            <p>Set it once for the way you play; it is not a performance control.</p>
         </div>
     </div>
 
@@ -408,9 +430,11 @@ a { color: var(--acc-d); text-decoration: none; }
                 no level change and no latency.</dd>
         </div>
         <div class="qa">
-            <dt>Can I have it open by default?</dt>
-            <dd>Save a pedalboard with the gate open — MOD restores control values with
-                the board. Loading it that way plays immediately, with no fade-in.</dd>
+            <dt>Can I have it pass sound by default?</dt>
+            <dd>Yes — that is what <b>INVERT</b> is for. With INVERT on, the plugin
+                loads passing audio and the switch cuts it instead. (Saving a
+                pedalboard with the gate open works too: MOD restores control values
+                with the board.)</dd>
         </div>
     </dl>
 
@@ -418,7 +442,8 @@ a { color: var(--acc-d); text-decoration: none; }
     <table>
         <tr><th style="width:34%">Format</th><td>LV2 audio plugin, mono in &rarr; mono out</td></tr>
         <tr><th>Platforms</th><td>MOD Desktop (Linux x86_64), MOD Dwarf (aarch64)</td></tr>
-        <tr><th>Controls</th><td>Open: closed / open (latching), default closed</td></tr>
+        <tr><th>Controls</th><td>Open: closed / open (latching), default closed<br>
+            Invert: swaps the two positions, default off</td></tr>
         <tr><th>Gate fade</th><td>5&nbsp;ms, both directions</td></tr>
         <tr><th>Latency</th><td>None</td></tr>
     </table>

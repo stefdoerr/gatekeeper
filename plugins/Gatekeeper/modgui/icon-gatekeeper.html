@@ -1,11 +1,12 @@
 <!--
-  Gatekeeper — MOD pedalboard icon. One control: a latching switch bound to
-  the boolean "open" port.
+  Gatekeeper — MOD pedalboard icon. Two latching switches: the big one is the
+  boolean "open" port, the small INVERT pill is "invert", which decides what
+  the big one means (see script-gatekeeper.js, which swaps its caption).
 
-  The switch is MOD-UI's own `switch` widget (mod-widget="switch"): it flips
-  the port between min and max on click, toggles the `on` / `off` classes for
-  us, and stays in sync with preset recall and hardware addressing. No custom
-  JS needed — the stylesheet just draws the two states.
+  Both are MOD-UI's own `switch` widget (mod-widget="switch"): it flips the
+  port between min and max on click, toggles the `on` / `off` classes for us,
+  and stays in sync with preset recall and hardware addressing. The stylesheet
+  just draws the two states.
 -->
 <div class="mod-pedal gatekeeper-pedal mod-pedal-gatekeeper mod-{{color}} {{color}}">
 
@@ -22,6 +23,9 @@
         <div class="gatekeeper-switch off" mod-widget="switch"
              mod-role="input-control-port" mod-port-symbol="open"></div>
         <span class="gatekeeper-switch-title">OPEN</span>
+        <div class="gatekeeper-invert off" mod-widget="switch"
+             mod-role="input-control-port" mod-port-symbol="invert"
+             title="Invert: pass at rest, mute while pressed">INVERT</div>
     </div>
 
     <!-- Audio I/O — required structure for pedalboard connections. -->

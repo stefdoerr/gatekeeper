@@ -1,6 +1,7 @@
 /*
  * Gatekeeper DSP regression test — closed means silent, open means unity,
- * and both transitions are a smooth fade (no hard step = no click).
+ * both transitions are a smooth fade (no hard step = no click), and Invert
+ * swaps which switch position passes audio.
  *
  * Driven through DPF's PluginExporter, no host required. `make test` builds
  * every tests/test_*.cpp under AddressSanitizer. See "Testing the DSP" in
@@ -46,8 +47,9 @@ int main()
     PluginExporter plugin(nullptr, nullptr, requestStub, nullptr);
     plugin.activate();
 
-    const uint32_t kBlock    = 512;   // ~10.7 ms at 48 kHz, > the 5 ms fade
-    const uint32_t kParamOpen = 0;
+    const uint32_t kBlock       = 512;   // ~10.7 ms at 48 kHz, > the 5 ms fade
+    const uint32_t kParamOpen   = 0;
+    const uint32_t kParamInvert = 1;
 
     float inBuf[kBlock], outBuf[kBlock];
     const float* inputs[1]  = { inBuf };
@@ -89,12 +91,33 @@ int main()
     plugin.setParameterValue(kParamOpen, 0.2f);
     expectNear("0.2 reads back as closed", plugin.getParameterValue(kParamOpen), 0.0f, 0.0f);
 
+    // Invert swaps the meaning of the switch: closed now passes, ...
+    plugin.setParameterValue(kParamInvert, 1.0f);
+    plugin.run(inputs, outputs, kBlock);
+    expectNear("inverted + switch closed passes", outBuf[kBlock - 1], 1.0f, 0.0f);
+
+    // ... and pressing the switch mutes (a kill switch).
+    plugin.setParameterValue(kParamOpen, 1.0f);
+    plugin.run(inputs, outputs, kBlock);
+    expectNear("inverted + switch open mutes", outBuf[kBlock - 1], 0.0f, 0.0f);
+
+    // Both on cancel out; back to the plain gate with the switch pressed.
+    plugin.setParameterValue(kParamInvert, 0.0f);
+    plugin.run(inputs, outputs, kBlock);
+    expectNear("un-inverting with the switch on re-opens", outBuf[kBlock - 1], 1.0f, 0.0f);
+
+    // Flipping Invert fades like any other gate move — no instant jump.
+    plugin.setParameterValue(kParamInvert, 1.0f);
+    plugin.run(inputs, outputs, kBlock);
+    expectTrue("invert flip fades, no instant jump", outBuf[0] > 0.9f);
+    expectNear("invert flip reaches silence", outBuf[kBlock - 1], 0.0f, 0.0f);
+
     if (gFailures != 0)
     {
         std::printf("%d failure(s)\n", gFailures);
         return 1;
     }
 
-    std::printf("ok: gate is silent closed, unity open, and fades both ways\n");
+    std::printf("ok: gate is silent closed, unity open, inverts, and fades every way\n");
     return 0;
 }

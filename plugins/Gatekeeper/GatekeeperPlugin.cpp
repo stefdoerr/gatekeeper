@@ -1,10 +1,11 @@
 /*
  * Gatekeeper — a latching pass-through gate. Mono in, mono out.
  *
- * Closed by default: the output is silent. Press the button (or assign the
- * "open" port to a hardware footswitch) and the input passes through at unity.
- * Press again to close. The only DSP is a short fade on the gain so opening
- * and closing don't click.
+ * Two boolean ports: the switch ("open") and what the switch means ("invert").
+ * With invert off — the default — the gate is shut and pressing the switch
+ * passes the input through at unity. With invert on, the gate is open at rest
+ * and pressing the switch mutes: a kill switch. The only DSP is a short fade
+ * on the gain so neither transition clicks.
  */
 
 #include "DistrhoPlugin.hpp"
@@ -23,6 +24,7 @@ class GatekeeperPlugin : public Plugin
 public:
     enum ParamIndex {
         kParamOpen = 0,
+        kParamInvert,
         kNumParams
     };
 
@@ -54,7 +56,8 @@ protected:
     {
         return "A gate you drive by hand. Silent until you press the button, "
                "then the signal passes through untouched. Press again to close. "
-               "Mono in/out.";
+               "Flip Invert and it works the other way round — open at rest, "
+               "muted while pressed, i.e. a kill switch. Mono in/out.";
     }
 
     int64_t getUniqueId() const override
@@ -90,6 +93,18 @@ protected:
             parameter.ranges.max = 1.0f;
             parameter.ranges.def = 0.0f;
             break;
+        case kParamInvert:
+            // What the switch means. Off: pressed = pass (a gate). On: pressed
+            // = mute, so the plugin passes audio at rest (a kill switch).
+            // Latching like Open, and just as automatable — but it is a setup
+            // choice, not a performance control.
+            parameter.hints      = kParameterIsAutomatable | kParameterIsBoolean | kParameterIsInteger;
+            parameter.name       = "Invert";
+            parameter.symbol     = "invert";
+            parameter.ranges.min = 0.0f;
+            parameter.ranges.max = 1.0f;
+            parameter.ranges.def = 0.0f;
+            break;
         }
     }
 
@@ -99,7 +114,8 @@ protected:
     {
         switch (index)
         {
-        case kParamOpen: return fOpen;
+        case kParamOpen:   return fOpen;
+        case kParamInvert: return fInvert;
         }
         return 0.0f;
     }
@@ -111,6 +127,9 @@ protected:
         case kParamOpen:
             fOpen = value > 0.5f ? 1.0f : 0.0f;
             break;
+        case kParamInvert:
+            fInvert = value > 0.5f ? 1.0f : 0.0f;
+            break;
         }
     }
 
@@ -120,7 +139,7 @@ protected:
     {
         // Start at the gate's current position rather than fading in from
         // silence, so a pedalboard loaded with the gate open plays at once.
-        fGain = fOpen;
+        fGain = gateTarget();
     }
 
     void sampleRateChanged(double newSampleRate) override
@@ -135,7 +154,7 @@ protected:
         const float* const in  = inputs[0];
         /* */ float* const out = outputs[0];
 
-        const float target = fOpen;
+        const float target = gateTarget();
         const float step   = fFadeStep;
         float gain = fGain;
 
@@ -157,12 +176,20 @@ protected:
     }
 
 private:
+    // The gate is open when exactly one of the two switches is on: Invert
+    // swaps which position of Open passes audio.
+    float gateTarget() const
+    {
+        return (fOpen > 0.5f) != (fInvert > 0.5f) ? 1.0f : 0.0f;
+    }
+
     void setFadeStep(double sampleRate)
     {
         fFadeStep = 1.0f / (kFadeSeconds * static_cast<float>(sampleRate));
     }
 
-    float fOpen     = 0.0f;   // gate position from the host (0 or 1)
+    float fOpen     = 0.0f;   // switch position from the host (0 or 1)
+    float fInvert   = 0.0f;   // what the switch means (0 or 1)
     float fGain     = 0.0f;   // ramped gain actually applied
     float fFadeStep = 0.0f;   // gain change per sample during a fade
 

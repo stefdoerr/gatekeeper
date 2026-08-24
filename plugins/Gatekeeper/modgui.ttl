@@ -27,8 +27,7 @@
         modgui:panel "1-knob" ;
         modgui:color "metal2" ;
 
-        modgui:port [
-            lv2:symbol "open" ;
-            lv2:name "Open"
-        ]
+        modgui:port
+            [ lv2:symbol "open" ;   lv2:name "Open" ] ,
+            [ lv2:symbol "invert" ; lv2:name "Invert" ]
     ] .

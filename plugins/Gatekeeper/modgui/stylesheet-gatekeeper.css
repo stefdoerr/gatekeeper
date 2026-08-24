@@ -1,6 +1,6 @@
 /*
- * Gatekeeper pedal — a deliberately tiny custom frame (one switch, nothing
- * else). 160 px tall on purpose: MOD-UI positions the audio jacks against
+ * Gatekeeper pedal — a deliberately tiny custom frame (a gate switch and the
+ * pill that reverses it). 160 px tall on purpose: MOD-UI positions the jacks against
  * standard pedal geometry, so shrinking the height would drift the cable
  * ends away from the plugs. Narrow is free, short is not.
  *
@@ -40,10 +40,10 @@
     color: #f2f2f6; font-weight: 700; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
-/* The one control. */
+/* The controls. */
 .gatekeeper-gate {
-    position: absolute; top: 58px; left: 0; right: 0; z-index: 25;
-    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    position: absolute; top: 46px; left: 0; right: 0; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
 .gatekeeper-switch {
     width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
@@ -60,6 +60,22 @@
 }
 .gatekeeper-switch-title {
     font-size: 9px; letter-spacing: 0.2em; color: rgba(230, 230, 234, 0.7);
+}
+
+/* INVERT: the same switch widget, drawn as a pill. Amber when engaged, so it
+   never reads as "signal is passing" (that's the green button's job). */
+.gatekeeper-invert {
+    margin-top: 2px; padding: 2px 7px; border-radius: 8px; cursor: pointer;
+    font-size: 8px; letter-spacing: 0.14em;
+    color: rgba(230, 230, 234, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, #33333a, #23232a);
+    transition: color 90ms linear, background 90ms linear, border-color 90ms linear;
+}
+.gatekeeper-invert.on {
+    color: #1c1a15; font-weight: 700;
+    border-color: rgba(240, 190, 90, 0.8);
+    background: linear-gradient(180deg, #f3c96a, #d3a03c);
 }
 
 /* Bypass light + footswitch — MOD draws these, we only place them. */
