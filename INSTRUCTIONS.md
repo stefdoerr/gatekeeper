@@ -550,6 +550,20 @@ This template uses a smaller 320×160 frame to keep the one-knob example
 visually proportional — scale up when you add more controls. Pedals
 wider than ~700 px scroll horizontally in the pedalboard view.
 
+**Never go below 150 px wide:** `modgui.js` measures the rendered pedal
+and silently hides the "i" info button under that threshold —
+
+```js
+if (width < 150) { self.icon.find('.mod-information').hide() }
+```
+
+The button is still created in the DOM (`pedalboard.js` adds it
+unconditionally), so it looks like a broken modgui rather than a
+deliberate rule: the cogwheel and trash icons show, the "i" doesn't. The
+check runs again on every resize, so widening past 150 brings it back.
+Below ~160 px tall the audio jacks also drift off-centre (see "Audio I/O
+jacks" below) — treat roughly 156×160 as the floor for a custom frame.
+
 ### Required structural elements
 MOD-UI complains visually (broken pedal frame) if these are missing
 from `icon-*.html`:

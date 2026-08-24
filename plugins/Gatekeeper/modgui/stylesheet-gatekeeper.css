@@ -1,8 +1,13 @@
 /*
  * Gatekeeper pedal — a deliberately tiny custom frame (a gate switch and the
- * pill that reverses it). 160 px tall on purpose: MOD-UI positions the jacks against
- * standard pedal geometry, so shrinking the height would drift the cable
- * ends away from the plugs. Narrow is free, short is not.
+ * pill that reverses it).
+ *
+ * Both dimensions are pinned by MOD-UI behaviour, not taste:
+ *   - width >= 150 px, or modgui.js hides the pedal's "i" info button outright
+ *     ("if (width < 150) self.icon.find('.mod-information').hide()"). 150 is
+ *     exactly the threshold: the check is strict, so it passes.
+ *   - 160 px tall: MOD-UI positions the jacks against standard pedal geometry,
+ *     so shrinking the height would drift the cable ends away from the plugs.
  *
  * Custom frame = MOD-UI paints no background and injects no widget graphics,
  * so everything visible here is ours. (No knobs, so no film-strip sprite is
@@ -12,7 +17,7 @@
 
 .gatekeeper-pedal {
     position: absolute;
-    width: 140px;
+    width: 150px;
     height: 160px;
     box-sizing: border-box;
     border-radius: 12px;
@@ -36,7 +41,7 @@
 }
 .gatekeeper-pedal .mod-plugin-name { position: absolute; top: 24px; left: 0; right: 0; text-align: center; z-index: 10; }
 .gatekeeper-pedal .mod-plugin-name h1 {
-    margin: 0; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+    margin: 0; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase;
     color: #f2f2f6; font-weight: 700; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 

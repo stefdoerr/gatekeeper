@@ -1,9 +1,9 @@
 # Gatekeeper
 
 <p>
-  <img src="plugins/Gatekeeper/modgui/screenshot-gatekeeper.png" width="180"
+  <img src="docs/images/pedal.png" width="180"
        alt="Gatekeeper in gate mode: the button opens the gate">
-  <img src="plugins/Gatekeeper/modgui/screenshot-gatekeeper-invert.png" width="180"
+  <img src="docs/images/pedal-invert.png" width="180"
        alt="Gatekeeper in kill-switch mode, with INVERT engaged so the button mutes">
 </p>
 
@@ -90,8 +90,9 @@ Cross-compiling for the Dwarf, publishing to Patchstorage, and the release flow 
 
 The pedal graphics come out of the modgui itself:
 `plugins/Gatekeeper/modgui/render_screenshot.py` renders the real HTML and CSS in
-headless Chrome at 4x and writes both screenshots plus the thumbnail. Re-run it after
-any change to the pedal face.
+headless Chrome. It writes 4x masters to `docs/images/` for the README and the manual,
+and a 2x screenshot plus thumbnail into the bundle, which is what MOD shows at natural
+size in its plugin info dialog. Re-run it after any change to the pedal face.
 
 ## Manual
 
