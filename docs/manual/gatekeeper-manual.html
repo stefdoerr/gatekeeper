@@ -350,7 +350,8 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
         <li><b>Press OPEN.</b> The button lights green and the signal comes through at
             full level. Press it again to cut back to silence.</li>
         <li><b>Put it under your foot.</b> On a Dwarf, assign the <b>Open</b> control to
-            a hardware footswitch: press to open, press again to close.</li>
+            a hardware footswitch: press to open, press again to close. The screen
+            labels it <b>GATE</b>, which stays true whichever way INVERT is set.</li>
         <li><b>Want the opposite?</b> Press <b>INVERT</b> once. Now sound passes on its
             own and your footswitch cuts it instead.</li>
     </ol>
@@ -468,6 +469,13 @@ table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; 
             <dd>It should stay open, because the switch latches. If your Dwarf switch
                 behaves as momentary, check the addressing for the <b>Open</b> control in
                 the plugin's settings and set it back to the default toggle.</dd>
+        </div>
+        <div class="qa">
+            <dt>Can I rename the footswitch label on the Dwarf?</dt>
+            <dd>Yes. In the addressing dialog, press <b>Advanced</b> and type your own
+                text in the <b>Label</b> field before saving. It is kept per footswitch
+                and stored with the pedalboard. The screen shows up to 15 characters,
+                in capitals.</dd>
         </div>
         <div class="qa">
             <dt>Does it colour my sound?</dt>

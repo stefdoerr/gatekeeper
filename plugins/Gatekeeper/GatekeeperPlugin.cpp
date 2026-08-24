@@ -95,6 +95,13 @@ protected:
             // hardware footswitch flips it and holds. Default 0 = closed.
             parameter.hints      = kParameterIsAutomatable | kParameterIsBoolean | kParameterIsInteger;
             parameter.name       = "Open";
+            // lv2:shortName is what MOD puts on a hardware footswitch when you
+            // address this port (mod-ui pre-fills the addressing label from it,
+            // and the cogwheel settings title the control with it). "Gate"
+            // rather than "Open" because Invert flips which press opens: the
+            // label is baked in at scan time and can't follow the mode. Capped
+            // at 16 chars by mod-ui, which truncates without an ellipsis.
+            parameter.shortName  = "Gate";
             parameter.symbol     = "open";
             parameter.ranges.min = 0.0f;
             parameter.ranges.max = 1.0f;
