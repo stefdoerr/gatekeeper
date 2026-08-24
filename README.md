@@ -1,6 +1,11 @@
 # Gatekeeper
 
-![Gatekeeper — hand-driven gate pedal](plugins/Gatekeeper/modgui/screenshot-gatekeeper.png)
+<p>
+  <img src="plugins/Gatekeeper/modgui/screenshot-gatekeeper.png" width="180"
+       alt="Gatekeeper, gate mode — the button opens the gate">
+  <img src="plugins/Gatekeeper/modgui/screenshot-gatekeeper-invert.png" width="180"
+       alt="Gatekeeper, kill-switch mode — INVERT engaged, the button mutes">
+</p>
 
 **A gate you drive yourself, for [MOD Desktop](https://mod.audio/desktop/),
 [MOD Dwarf](https://mod.audio/dwarf/), and any VST3 / CLAP / LV2 host.** Closed by
@@ -10,12 +15,12 @@ the [DISTRHO Plugin Framework (DPF)](https://github.com/DISTRHO/DPF) as a mono-i
 mono-out plugin in **LV2, VST3, and CLAP** formats.
 
 **INVERT** reverses what the switch means, so the same pedal is either kind of
-footswitch:
+footswitch — and the button relabels itself so you always know what a press will do:
 
-| Invert | At rest | While engaged | You get |
-|---|---|---|---|
-| off (default) | silent | passes | a gate — press to let sound out |
-| on | passes | silent | a kill switch — press to cut the sound |
+| Invert | At rest | While engaged | Button reads | You get |
+|---|---|---|---|---|
+| off (default) | silent | passes | OPEN | a gate — press to let sound out |
+| on | passes | silent | MUTE | a kill switch — press to cut the sound |
 
 Both switches latch (press on, press off), and every flip fades over 5 ms so nothing
 ever clicks. Open, the output is exactly the input — no tone shaping, no level change,
@@ -72,7 +77,7 @@ Rescan plugins in your DAW afterwards.
 ## Build from source
 
 ```bash
-git clone --recurse-submodules <this repo>
+git clone --recurse-submodules https://github.com/stefdoerr/gatekeeper.git
 cd gatekeeper
 make          # bin/gatekeeper.{lv2,vst3,clap}
 make test     # DSP regression tests under AddressSanitizer
@@ -82,6 +87,17 @@ make test     # DSP regression tests under AddressSanitizer
 Cross-compiling for the Dwarf, publishing to Patchstorage, and the release flow live in
 **[DEVELOPERS.md](DEVELOPERS.md)**; the build-system gotchas and modgui patterns are in
 **[INSTRUCTIONS.md](INSTRUCTIONS.md)**.
+
+The pedal graphics are generated, not drawn: `plugins/Gatekeeper/modgui/render_screenshot.py`
+renders the real modgui HTML/CSS in headless Chrome at 4x and writes both screenshots
+plus the thumbnail. Re-run it after any change to the pedal face.
+
+## Manual
+
+A beginner-friendly **PDF manual** covers both modes, the hidden Fade setting, and
+installing on either platform — no developer knowledge needed.
+**[Read the manual](docs/manual/gatekeeper-manual.pdf).** On a MOD device it is the
+*documentation* button in the plugin's info dialog.
 
 ## Acknowledgements
 

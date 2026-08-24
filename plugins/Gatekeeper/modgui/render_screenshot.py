@@ -31,14 +31,24 @@ ICON   = os.path.join(HERE, "icon-gatekeeper.html")
 STYLE  = os.path.join(HERE, "stylesheet-gatekeeper.css")
 OUT    = os.path.join(HERE, "screenshot-gatekeeper.png")
 THUMB  = os.path.join(HERE, "thumbnail-gatekeeper.png")
-THUMB_WIDTH = 64          # mod-ui's plugin-list thumbnail; height follows the aspect
+THUMB_WIDTH = 128         # mod-ui's plugin-list thumbnail; height follows the aspect
 CHROME = os.environ.get("CHROME", "google-chrome")
+
+# The second render documents the inverted mode (see the manual): same pedal,
+# INVERT engaged and the button caption swapped, which is what script-*.js does
+# at runtime. Keyed by output file -> literal substitutions on the icon HTML.
+INVERT_OUT = os.path.join(HERE, "screenshot-gatekeeper-invert.png")
+INVERT_STATE = {
+    "gatekeeper-invert off": "gatekeeper-invert on",
+    ">OPEN<": ">MUTE<",
+}
 
 WIDTH  = 140
 HEIGHT = 160
-# Device pixel ratio for the render. 2x keeps the same CSS layout but outputs
-# at double resolution — crisper on HiDPI screens and in the printed manual.
-SCALE  = 2
+# Device pixel ratio for the render. 4x keeps the same CSS layout but outputs at
+# four times the resolution — crisp on HiDPI screens, in the README, and in the
+# printed manual, where the pedal is reproduced far larger than 140 px.
+SCALE  = 4
 
 # Same values you put in modgui.ttl.
 SUBSTITUTIONS = {
@@ -76,14 +86,8 @@ def render_stylesheet(css: str) -> str:
     return css
 
 
-def main():
-    with open(ICON,  "r", encoding="utf-8") as f: icon_html = f.read()
-    with open(STYLE, "r", encoding="utf-8") as f: css       = f.read()
-
-    css        = render_stylesheet(css)
-    pedal_html = render_template(icon_html)
-
-    page = f"""<!doctype html>
+def build_page(pedal_html: str, css: str) -> str:
+    return f"""<!doctype html>
 <html><head>
 <meta charset="utf-8">
 <style>
@@ -98,26 +102,46 @@ def main():
 </style></head>
 <body><div class="pedal-host">{pedal_html}</div></body></html>"""
 
+
+def shoot(page: str, out_path: str, tmp: str) -> None:
+    page_path = os.path.join(tmp, os.path.basename(out_path) + ".html")
+    with open(page_path, "w", encoding="utf-8") as f:
+        f.write(page)
+
+    tmp_out = os.path.join(tmp, os.path.basename(out_path))
+    subprocess.run([
+        CHROME, "--headless", "--disable-gpu", "--hide-scrollbars",
+        "--default-background-color=00000000",
+        f"--force-device-scale-factor={SCALE}",
+        f"--window-size={WIDTH},{HEIGHT}",
+        f"--screenshot={tmp_out}",
+        "file://" + page_path,
+    ], check=True, capture_output=True)
+    shutil.copyfile(tmp_out, out_path)
+
+
+def main():
+    with open(ICON,  "r", encoding="utf-8") as f: icon_html = f.read()
+    with open(STYLE, "r", encoding="utf-8") as f: css       = f.read()
+
+    css        = render_stylesheet(css)
+    pedal_html = render_template(icon_html)
+
+    inverted_html = pedal_html
+    for k, v in INVERT_STATE.items():
+        inverted_html = inverted_html.replace(k, v)
+    if inverted_html == pedal_html:
+        raise SystemExit("INVERT_STATE matched nothing — has the icon markup changed?")
+
     with tempfile.TemporaryDirectory(prefix="gatekeeper-render-") as tmp:
-        page_path = os.path.join(tmp, "render.html")
-        with open(page_path, "w", encoding="utf-8") as f:
-            f.write(page)
+        shoot(build_page(pedal_html,    css), OUT,        tmp)
+        shoot(build_page(inverted_html, css), INVERT_OUT, tmp)
 
-        tmp_out = os.path.join(tmp, "screenshot.png")
-        subprocess.run([
-            CHROME, "--headless", "--disable-gpu", "--hide-scrollbars",
-            "--default-background-color=00000000",
-            f"--force-device-scale-factor={SCALE}",
-            f"--window-size={WIDTH},{HEIGHT}",
-            f"--screenshot={tmp_out}",
-            "file://" + page_path,
-        ], check=True, capture_output=True)
-
-        shutil.copyfile(tmp_out, OUT)
-        img = Image.open(tmp_out)
+        img = Image.open(OUT)
         img.resize((THUMB_WIDTH, round(THUMB_WIDTH * HEIGHT / WIDTH)), Image.LANCZOS).save(THUMB)
 
-    print(f"Wrote {OUT} ({img.width}x{img.height} @ {SCALE}x, headless Chrome) and {THUMB}")
+    print(f"Wrote {OUT} and {INVERT_OUT} ({img.width}x{img.height} @ {SCALE}x, "
+          f"headless Chrome), plus {THUMB}")
 
 
 if __name__ == "__main__":

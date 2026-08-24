@@ -265,6 +265,23 @@ dl.faq .qa { break-inside: avoid; }
 ol.steps { padding-left: 18px; margin: 4px 0 8px 0; }
 ol.steps li { margin-bottom: 5px; }
 a { color: var(--acc-d); text-decoration: none; }
+/* Two-up mode comparison: the pedal as it renders in each INVERT position. */
+table.modes {
+    width: 100%;
+    margin: 10px 0 12px 0;
+    border: none;
+    break-inside: avoid;
+}
+table.modes td, table.modes th { border: none; text-align: center; padding: 0; }
+table.modes img { height: 46mm; }
+table.modes th {
+    padding-top: 5px;
+    font-size: 9.5pt;
+    color: var(--acc-d);
+    letter-spacing: 0.02em;
+}
+table.modes th span { color: var(--muted); font-weight: normal; font-size: 9pt; }
+
 .credits {
     margin-top: 14px;
     padding-top: 8px;
@@ -306,6 +323,19 @@ a { color: var(--acc-d); text-decoration: none; }
         Nothing is added: no tone shaping, no level change, no compression. Open, it
         is exactly what came in. Closed, it is nothing at all.
     </p>
+    <table class="modes">
+        <tr>
+            <td><img src="../../plugins/Gatekeeper/modgui/screenshot-gatekeeper.png"
+                     alt="Gate mode"></td>
+            <td><img src="../../plugins/Gatekeeper/modgui/screenshot-gatekeeper-invert.png"
+                     alt="Kill-switch mode"></td>
+        </tr>
+        <tr>
+            <th>INVERT off — a gate<br><span>silent until you press</span></th>
+            <th>INVERT on — a kill switch<br><span>plays until you press</span></th>
+        </tr>
+    </table>
+
     <div class="note">
         <b>Good to know:</b> the switch <i>latches</i>. One press opens, the next one
         closes — you don't have to keep your foot on it.
