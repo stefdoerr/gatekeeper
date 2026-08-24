@@ -81,3 +81,17 @@
 /* Bypass light + footswitch — MOD draws these, we only place them. */
 .gatekeeper-pedal .mod-light      { position: absolute; top: 8px; right: 10px; z-index: 10; }
 .gatekeeper-pedal .mod-footswitch { position: absolute; bottom: 4px; left: 50%; margin-left: -12px; z-index: 10; }
+
+/* ============================ Audio I/O jacks ============================
+   MOD-UI pins the jacks at top:106px, which is centred on a standard ~270 px
+   pedal but hangs them off the bottom of this 160 px one. The jack graphic is
+   56 px tall, so (160 - 56) / 2 centres it on the frame.
+
+   Only `top` is overridden: left / right / width carry the horizontal geometry
+   MOD-UI's cable code expects, and the multi-jack `margin-bottom` stacking is
+   irrelevant here (one jack per side). Cable ends follow the elements — but if
+   the pedal height changes, this number has to change with it. */
+.gatekeeper-pedal .mod-pedal-input,
+.gatekeeper-pedal .mod-pedal-output {
+    top: 52px;
+}
