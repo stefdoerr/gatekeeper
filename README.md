@@ -35,6 +35,10 @@ hunting for it with a foot mid-song. Wind it up and the gate becomes a swell.
 
 ## Install
 
+**MOD Dwarf, Duo and Duo X: install from the browser.** Connect the unit to your computer
+over USB and open **[builder.mod.audio/install/u4o_i3o1](http://builder.mod.audio/install/u4o_i3o1)** (v0.1.1). The page installs
+the build for your unit. Chrome and Edge ask to access devices on your local network: allow it.
+
 Every release ships ready-to-run bundles. Grab the latest for your platform from the
 **[Releases page](../../releases/latest)** and follow the matching steps below.
 
