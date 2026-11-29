@@ -36,7 +36,8 @@ hunting for it with a foot mid-song. Wind it up and the gate becomes a swell.
 ## Install
 
 **MOD Dwarf, Duo and Duo X: install from the browser.** Connect the unit to your computer
-over USB and open **[builder.mod.audio/install/u4o_i3o1](http://builder.mod.audio/install/u4o_i3o1)** (v0.1.1). The page installs
+over USB and open the **Install on a MOD unit** link in the notes of the
+**[latest release](https://github.com/stefdoerr/gatekeeper/releases/latest)**. The page installs
 the build for your unit. Chrome and Edge ask to access devices on your local network: allow it.
 
 Every release ships ready-to-run bundles. Grab the latest for your platform from the
@@ -54,7 +55,9 @@ cp -r gatekeeper.lv2 ~/"Documents/MOD Desktop/lv2/"
 
 Restart MOD Desktop and the plugin shows up in the plugin store.
 
-### MOD Dwarf (hardware)
+### MOD Dwarf, Duo and Duo X (hardware)
+
+Take `dwarf-aarch64`, `duox-aarch64` or `duo-armhf` for your unit:
 
 ```bash
 tar xf gatekeeper-vX.Y.Z-dwarf-aarch64.tar.gz
